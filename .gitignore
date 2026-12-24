@@ -1,0 +1,12 @@
+node_modules/
+.turbo/
+.wrangler/
+.react-router/
+build/
+.dev.vars*
+worker-configuration.d.ts
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.DS_Store
