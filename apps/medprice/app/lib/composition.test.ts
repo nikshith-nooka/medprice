@@ -116,3 +116,21 @@ test("parse coverage of data/jan-aushadhi.json", () => {
   console.log(unparsed.map((r) => `  ${r.generic_name}`).join("\n"));
   expect(rows.length - unparsed.length).toBeGreaterThanOrEqual(2058);
 });
+
+// The Worker loads compositions.generated.json instead of parsing on a request
+// (#43). After changing the parser or the list, refresh it with
+// `npx vitest run --root app/lib -u`; CI fails while it is stale.
+test("compositions.generated.json is up to date", async () => {
+  const { rows } = JSON.parse(
+    readFileSync(
+      new URL("../../../../data/jan-aushadhi.json", import.meta.url),
+      "utf8",
+    ),
+  ) as { rows: { generic_name: string; unit_size?: string }[] };
+  const lines = rows.map((r) =>
+    JSON.stringify(parse(r.generic_name, r.unit_size)),
+  );
+  await expect(`[\n${lines.join(",\n")}\n]\n`).toMatchFileSnapshot(
+    "./compositions.generated.json",
+  );
+});

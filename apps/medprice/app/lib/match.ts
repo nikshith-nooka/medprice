@@ -35,9 +35,15 @@ export interface Index {
   words: Set<string>;
 }
 
-export function buildIndex(rows: Medicine[]): Index {
-  const entries = rows.map((medicine) => {
-    const composition = parse(medicine.generic_name, medicine.unit_size);
+/** Pass the compositions precomputed for the same rows to skip parsing (#43). */
+export function buildIndex(
+  rows: Medicine[],
+  compositions: Composition[] = rows.map((m) =>
+    parse(m.generic_name, m.unit_size),
+  ),
+): Index {
+  const entries = rows.map((medicine, i) => {
+    const composition = compositions[i]!;
     return {
       medicine,
       composition,

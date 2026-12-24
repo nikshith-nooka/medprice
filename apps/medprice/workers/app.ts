@@ -1,4 +1,5 @@
 import { createRequestHandler } from "react-router";
+import * as build from "virtual:react-router/server-build";
 
 declare module "react-router" {
   export interface AppLoadContext {
@@ -8,10 +9,9 @@ declare module "react-router" {
   }
 }
 
-const requestHandler = createRequestHandler(
-  () => import("virtual:react-router/server-build"),
-  import.meta.env.MODE,
-);
+// Imported statically so the app and the medicine index load when the Worker
+// starts, not inside the first request's 10 ms of CPU (#43).
+const requestHandler = createRequestHandler(build, import.meta.env.MODE);
 
 export function securityHeaders(nonce: string, dev = false): HeadersInit {
   return {

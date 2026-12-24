@@ -3,3 +3,5 @@
 package-lock.json
 # Written by python -m civic_ingest; keep its output byte for byte.
 data/*.json
+# Written by the composition.test.ts file snapshot (#43).
+apps/medprice/app/lib/compositions.generated.json
