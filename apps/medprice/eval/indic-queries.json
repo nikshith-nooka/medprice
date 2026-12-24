@@ -1,0 +1,365 @@
+{
+  "about": "Developer-written test set, NOT real user data. 60 queries written by the developer from data/jan-aushadhi.json: salt names typed in Devanagari (Hindi) and Telugu script, romanised Hindi/Telugu ('ki goli', 'mathra'), drug-name synonyms (INN/USAN/BAN), and list rows that print no strength. expected_drug_codes lists every row that is the same medicine; an empty list means no result should be shown and the brand-name message should appear. Queries alternate dev / held-out; only dev queries were looked at while tuning (#36).",
+  "queries": [
+    {
+      "split": "dev",
+      "query": "पैरासिटामोल 500",
+      "expected_drug_codes": ["23"],
+      "note": "Hindi script"
+    },
+    {
+      "split": "held-out",
+      "query": "पैरासिटामोल 650 की गोली",
+      "expected_drug_codes": ["511"],
+      "note": "Hindi script, 'ki goli'"
+    },
+    {
+      "split": "dev",
+      "query": "मेटफॉर्मिन 500 mg",
+      "expected_drug_codes": ["145"],
+      "note": "Hindi script, Latin unit"
+    },
+    {
+      "split": "held-out",
+      "query": "मेटफोर्मिन 250",
+      "expected_drug_codes": ["2706"],
+      "note": "Hindi script, ो in place of ॉ"
+    },
+    {
+      "split": "dev",
+      "query": "एमलोडिपिन 5 mg गोली",
+      "expected_drug_codes": ["264"],
+      "note": "Hindi script"
+    },
+    {
+      "split": "held-out",
+      "query": "अम्लोडिपिन 10",
+      "expected_drug_codes": ["2050"],
+      "note": "Hindi script, other spelling"
+    },
+    {
+      "split": "dev",
+      "query": "पैंटोप्राजोल 40",
+      "expected_drug_codes": ["212"],
+      "note": "Hindi script, ज without nukta"
+    },
+    {
+      "split": "held-out",
+      "query": "ओमेप्राज़ोल 20 कैप्सूल",
+      "expected_drug_codes": ["207"],
+      "note": "Hindi script, form in Hindi"
+    },
+    {
+      "split": "dev",
+      "query": "सेट्रिज़िन 10 mg",
+      "expected_drug_codes": ["240"],
+      "note": "Hindi script"
+    },
+    {
+      "split": "held-out",
+      "query": "एज़िथ्रोमाइसिन 500",
+      "expected_drug_codes": ["72"],
+      "note": "Hindi script"
+    },
+    {
+      "split": "dev",
+      "query": "एटोरवास्टेटिन २० mg",
+      "expected_drug_codes": ["267"],
+      "note": "Hindi script, Devanagari digits"
+    },
+    {
+      "split": "held-out",
+      "query": "टेल्मिसर्टन ४०",
+      "expected_drug_codes": ["300"],
+      "note": "Hindi script, Devanagari digits"
+    },
+    {
+      "split": "dev",
+      "query": "आइबुप्रोफेन 400",
+      "expected_drug_codes": ["16"],
+      "note": "Hindi script"
+    },
+    {
+      "split": "held-out",
+      "query": "डोमपेरिडोन 10",
+      "expected_drug_codes": ["186"],
+      "note": "Hindi script"
+    },
+    {
+      "split": "dev",
+      "query": "एस्पिरिन 75",
+      "expected_drug_codes": ["790"],
+      "note": "Hindi script"
+    },
+    {
+      "split": "held-out",
+      "query": "ग्लिमेपिराइड 2 mg",
+      "expected_drug_codes": ["138"],
+      "note": "Hindi script"
+    },
+    {
+      "split": "dev",
+      "query": "పారాసిటమాల్ 500",
+      "expected_drug_codes": ["23"],
+      "note": "Telugu script"
+    },
+    {
+      "split": "held-out",
+      "query": "పారాసెటమాల్ 650 మాత్ర",
+      "expected_drug_codes": ["511"],
+      "note": "Telugu script, other spelling, 'mathra'"
+    },
+    {
+      "split": "dev",
+      "query": "మెట్‌ఫార్మిన్ 500",
+      "expected_drug_codes": ["145"],
+      "note": "Telugu script with ZWNJ"
+    },
+    {
+      "split": "held-out",
+      "query": "మెట్ఫార్మిన్ 250 మాత్రలు",
+      "expected_drug_codes": ["2706"],
+      "note": "Telugu script without ZWNJ"
+    },
+    {
+      "split": "dev",
+      "query": "అమ్లోడిపిన్ 5 మాత్రలు",
+      "expected_drug_codes": ["264"],
+      "note": "Telugu script"
+    },
+    {
+      "split": "held-out",
+      "query": "పాంటోప్రజోల్ 40",
+      "expected_drug_codes": ["212"],
+      "note": "Telugu script"
+    },
+    {
+      "split": "dev",
+      "query": "సెటిరిజిన్ 10",
+      "expected_drug_codes": ["240"],
+      "note": "Telugu script"
+    },
+    {
+      "split": "held-out",
+      "query": "అజిత్రోమైసిన్ 250",
+      "expected_drug_codes": ["18"],
+      "note": "Telugu script"
+    },
+    {
+      "split": "dev",
+      "query": "అటోర్వాస్టాటిన్ ౧౦",
+      "expected_drug_codes": ["266"],
+      "note": "Telugu script, Telugu digits"
+    },
+    {
+      "split": "held-out",
+      "query": "డోలో 650",
+      "expected_drug_codes": [],
+      "note": "brand name in Telugu script"
+    },
+    {
+      "split": "dev",
+      "query": "ఐబుప్రోఫెన్ 200",
+      "expected_drug_codes": ["15"],
+      "note": "Telugu script"
+    },
+    {
+      "split": "held-out",
+      "query": "ఒమెప్రజోల్ 20",
+      "expected_drug_codes": ["207"],
+      "note": "Telugu script"
+    },
+    {
+      "split": "dev",
+      "query": "paracetamol 500 ki goli",
+      "expected_drug_codes": ["23"],
+      "note": "romanised Hindi"
+    },
+    {
+      "split": "held-out",
+      "query": "metformin 500 ki goli",
+      "expected_drug_codes": ["145"],
+      "note": "romanised Hindi"
+    },
+    {
+      "split": "dev",
+      "query": "amlodipine 5 mathra",
+      "expected_drug_codes": ["264"],
+      "note": "romanised Telugu"
+    },
+    {
+      "split": "held-out",
+      "query": "cetirizine 10 matra",
+      "expected_drug_codes": ["240"],
+      "note": "romanised Telugu, other spelling"
+    },
+    {
+      "split": "dev",
+      "query": "pantoprazole 40 goli",
+      "expected_drug_codes": ["212"],
+      "note": "romanised Hindi"
+    },
+    {
+      "split": "held-out",
+      "query": "azithromycin 500 ki goliyan",
+      "expected_drug_codes": ["72"],
+      "note": "romanised Hindi plural"
+    },
+    {
+      "split": "dev",
+      "query": "cetirizine syrup",
+      "expected_drug_codes": ["239"],
+      "note": "form only"
+    },
+    {
+      "split": "held-out",
+      "query": "salbutamol ka syrup",
+      "expected_drug_codes": ["259"],
+      "note": "romanised Hindi"
+    },
+    {
+      "split": "dev",
+      "query": "dolo 650 ki goli",
+      "expected_drug_codes": [],
+      "note": "brand name, romanised Hindi"
+    },
+    {
+      "split": "held-out",
+      "query": "crocin ki goli",
+      "expected_drug_codes": [],
+      "note": "brand name, romanised Hindi"
+    },
+    {
+      "split": "dev",
+      "query": "telmisartan 40 ki goliyan",
+      "expected_drug_codes": ["300"],
+      "note": "romanised Hindi plural"
+    },
+    {
+      "split": "held-out",
+      "query": "atorvastatin 10 maatra",
+      "expected_drug_codes": ["266"],
+      "note": "romanised Telugu, other spelling"
+    },
+    {
+      "split": "dev",
+      "query": "acetaminophen 500 mg",
+      "expected_drug_codes": ["23"],
+      "note": "synonym (USAN)"
+    },
+    {
+      "split": "held-out",
+      "query": "albuterol inhaler 100 mcg",
+      "expected_drug_codes": ["255"],
+      "note": "synonym (USAN)"
+    },
+    {
+      "split": "dev",
+      "query": "phenobarbital 30 mg",
+      "expected_drug_codes": ["1005"],
+      "note": "synonym (INN)"
+    },
+    {
+      "split": "held-out",
+      "query": "lidocaine with epinephrine injection",
+      "expected_drug_codes": ["357"],
+      "note": "synonyms (INN)"
+    },
+    {
+      "split": "dev",
+      "query": "furosemide 40 mg",
+      "expected_drug_codes": ["279"],
+      "note": "synonym (INN)"
+    },
+    {
+      "split": "held-out",
+      "query": "lidocaine gel 2%",
+      "expected_drug_codes": ["946"],
+      "note": "synonym (INN)"
+    },
+    {
+      "split": "dev",
+      "query": "glyburide 5 mg",
+      "expected_drug_codes": ["134"],
+      "note": "synonym (USAN)"
+    },
+    {
+      "split": "held-out",
+      "query": "cefalexin 500 capsule",
+      "expected_drug_codes": ["82"],
+      "note": "synonym (INN)"
+    },
+    {
+      "split": "dev",
+      "query": "levothyroxine 50 mcg",
+      "expected_drug_codes": ["1221"],
+      "note": "synonym (INN)"
+    },
+    {
+      "split": "held-out",
+      "query": "chlortalidone 12.5",
+      "expected_drug_codes": ["832"],
+      "note": "synonym (INN)"
+    },
+    {
+      "split": "dev",
+      "query": "calamine lotion",
+      "expected_drug_codes": ["115"],
+      "note": "no strength in the list"
+    },
+    {
+      "split": "held-out",
+      "query": "ORS",
+      "expected_drug_codes": ["312", "2449", "2243"],
+      "note": "no strength, abbreviation"
+    },
+    {
+      "split": "dev",
+      "query": "insulin pen",
+      "expected_drug_codes": ["1460"],
+      "note": "no strength in the list"
+    },
+    {
+      "split": "held-out",
+      "query": "rabies vaccine",
+      "expected_drug_codes": ["574"],
+      "note": "no strength in the list"
+    },
+    {
+      "split": "dev",
+      "query": "ORS packet",
+      "expected_drug_codes": ["312", "2449"],
+      "note": "no strength, abbreviation"
+    },
+    {
+      "split": "held-out",
+      "query": "tetanus vaccine",
+      "expected_drug_codes": ["359"],
+      "note": "no strength in the list"
+    },
+    {
+      "split": "dev",
+      "query": "glucose powder",
+      "expected_drug_codes": ["1442", "1443", "1444", "2775", "2776", "2777"],
+      "note": "no strength, name in brackets"
+    },
+    {
+      "split": "held-out",
+      "query": "diabetes protein powder",
+      "expected_drug_codes": ["2240"],
+      "note": "no strength, word left out"
+    },
+    {
+      "split": "dev",
+      "query": "hpv vaccine",
+      "expected_drug_codes": ["2819"],
+      "note": "no strength, abbreviation"
+    },
+    {
+      "split": "held-out",
+      "query": "ragi sticks",
+      "expected_drug_codes": ["2783"],
+      "note": "no strength, word left out"
+    }
+  ]
+}

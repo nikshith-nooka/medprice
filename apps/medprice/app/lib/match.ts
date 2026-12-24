@@ -14,6 +14,7 @@ import {
   saltKey,
   strength,
 } from "./composition";
+import { normaliseQuery } from "./query";
 
 export interface Medicine {
   drug_code: string;
@@ -51,7 +52,13 @@ export function buildIndex(
     };
   });
   const keys = new Map<string, string[]>();
-  for (const e of entries) for (const k of e.keys) keys.set(k, k.split(" "));
+  for (const e of entries) {
+    for (const k of e.keys) {
+      // The store's own name isn't typed: "ragi sticks" is "janaushadhi ragi sticks".
+      const words = k.split(" ").filter((w) => w !== "janaushadhi");
+      keys.set(k, words.length ? words : k.split(" "));
+    }
+  }
   return { entries, keys, words: new Set([...keys.values()].flat()) };
 }
 
@@ -98,6 +105,24 @@ export function distance(a: string, b: string, max: number): number {
   return prev[b.length]!;
 }
 
+/** Spelling by sound: "cetirizine" and "setrijin" both read "setirijin". */
+export function sound(word: string): string {
+  return word
+    .replace(/ph/g, "f")
+    .replace(/c(?=[eiy])/g, "s")
+    .replace(/[cq]/g, "k")
+    .replace(/z/g, "j")
+    .replace(/y/g, "i")
+    .replace(/w/g, "v")
+    .replace(/([bdgkt])h/g, "$1")
+    .replace(/ee/g, "i")
+    .replace(/oo/g, "u")
+    .replace(/ai/g, "e")
+    .replace(/au/g, "o")
+    .replace(/(.)\1+/g, "$1")
+    .replace(/e$/, "");
+}
+
 /** Typos allowed for a word: none up to 4 letters, 1 up to 6, then 2. */
 function allowed(word: string): number {
   return word.length <= 4 ? 0 : word.length <= 6 ? 1 : 2;
@@ -131,10 +156,25 @@ function candidates(
       }
       const max = allowed(part);
       if (!max) continue;
+      let hit = false;
       for (const v of index.words) {
         if (allowed(v) === 0) continue;
         const d = distance(part, v, max);
-        if (d <= max) add(v, pos, d);
+        if (d <= max) {
+          add(v, pos, d);
+          hit = true;
+        }
+      }
+      if (hit) continue;
+      // Nothing close in spelling: try close in sound ("setrijin", typed in
+      // Hindi script, is "cetirizine"). Costs one more than the typo would.
+      // ponytail: sounds out the vocabulary per unknown word (~1 ms in Node);
+      // keep them in the index if that shows up in Worker CPU time.
+      const s = sound(part);
+      for (const v of index.words) {
+        if (allowed(v) === 0) continue;
+        const d = distance(s, sound(v), max);
+        if (d < max) add(v, pos, d + 1);
       }
     }
   });
@@ -144,29 +184,35 @@ function candidates(
 function recognise(
   index: Index,
   words: Word[],
-): (Recognised & { pos: number[]; cost: number })[] {
+): (Recognised & { pos: number[]; cost: number; typos: number })[] {
   const cand = candidates(index, words);
-  const found: (Recognised & { pos: number[]; cost: number })[] = [];
-  const tryKeys = (need: (kw: string[]) => string[]) => {
+  const found: (Recognised & { pos: number[]; cost: number; typos: number })[] =
+    [];
+  const tryKeys = (need: (kw: string[]) => string[], maxMissing = 0) => {
     for (const [key, kw] of index.keys) {
       const pos: number[] = [];
       let cost = 0;
-      let ok = true;
+      let missing = 0;
       for (const w of need(kw)) {
         const c = (cand.get(w) ?? [])
           .filter((x) => !pos.includes(x.pos))
           .sort((a, b) => a.cost - b.cost)[0];
         if (!c) {
-          ok = false;
-          break;
+          if (++missing > maxMissing) break;
+          continue;
         }
         pos.push(c.pos);
         cost += c.cost;
       }
-      if (ok) found.push({ key, pos, cost });
+      if (missing > maxMissing) continue;
+      // A name with one word left out ("diabetes protein powder", "hpv
+      // vaccine"): only when what was typed is spelled right, and it costs more
+      // than any typo so a whole name read from the same words wins.
+      if (missing && (cost || kw.length < 2)) continue;
+      found.push({ key, pos, cost: cost + 3 * missing, typos: cost });
     }
   };
-  tryKeys((kw) => kw);
+  tryKeys((kw) => kw, 1);
   // Nothing whole: accept salts whose first word was typed ("glargine").
   if (!found.length) tryKeys((kw) => (kw[0]!.length >= 4 ? [kw[0]!] : kw));
 
@@ -185,7 +231,7 @@ function recognise(
   );
   return kept.map((k) => {
     const typed = k.pos.map((p) => words[p]!.text).join(" ");
-    return k.cost ? { ...k, typed } : k;
+    return k.typos ? { ...k, typed } : k;
   });
 }
 
@@ -216,7 +262,7 @@ function same(q: Strength, r?: Strength): boolean {
 }
 
 export function match(index: Index, query: string, limit = 20): MatchResult {
-  const text = clean(query);
+  const text = clean(normaliseQuery(query));
   const form = detectForm(text);
   const release = detectRelease(text);
 
