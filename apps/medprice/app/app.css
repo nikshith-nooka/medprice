@@ -1,1 +1,86 @@
 @import "tailwindcss";
+@import "@civic/ui/ui.css";
+
+/* Self-hosted OFL font (licence in public/fonts), Latin subset;
+   unicode-range from @fontsource 5.3. */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* Metric-matched fallback (from @capsizecss/metrics) so the swap doesn't move
+   text. ponytail: matched to Arial only; add a Roboto-matched face if CLS
+   shows up on Android. */
+@font-face {
+  font-family: "Schibsted Grotesk Fallback";
+  src: local("Arial"), local("ArialMT");
+  ascent-override: 93.4593%;
+  descent-override: 24.6733%;
+  line-gap-override: 0%;
+  size-adjust: 104.4907%;
+}
+
+@theme {
+  --font-sans: "Schibsted Grotesk", "Schibsted Grotesk Fallback", sans-serif;
+}
+
+/* The blister strip: palette from docs/PLAN.md section 6. */
+:root {
+  color-scheme: light dark;
+  --white: #ffffff;
+  --foil: #d9dde3;
+  --navy: #14213d;
+  --green: #0d6d46; /* plan #0F7B4F: 3.88:1 on foil, darkened to pass 4.5 */
+  --mrp-red: #b13528; /* plan #C0392B: 3.99:1 on foil, darkened to pass 4.5 */
+
+  --bg: var(--white);
+  --fg: var(--navy);
+  --muted: #4a5568;
+  --border: #7a8494;
+  --surface: var(--foil);
+  --accent: var(--green);
+  --on-accent: var(--white);
+  --danger: var(--mrp-red);
+  --focus: var(--green);
+  --radius: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --white: #0e1525;
+    --foil: #263041;
+    --navy: #e8ecf2;
+    --green: #4cc38a;
+    --mrp-red: #ff8a80;
+    --muted: #a3aec2;
+    --border: #6b778a;
+    --on-accent: #0e1525;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}

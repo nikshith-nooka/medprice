@@ -1,0 +1,149 @@
+/*
+ * Shared behaviour for @civic/ui primitives. No colours or fonts live here:
+ * each app sets these custom properties in its own app.css.
+ *   --bg --fg --muted --border --surface   page and text
+ *   --accent --on-accent                   primary action
+ *   --danger                               errors
+ *   --focus                                focus ring (3:1 against --bg)
+ *   --radius                               corner rounding
+ */
+
+@layer base {
+  /* Links never rely on colour alone. */
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .ui-visually-hidden,
+  .ui-skip-link:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ui-skip-link:focus {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--bg);
+    color: var(--fg);
+    border-radius: var(--radius);
+  }
+
+  .ui-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem; /* 44px touch target */
+    padding: 0 1.25rem;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      transform 120ms ease-out,
+      background-color 120ms ease-out;
+  }
+  .ui-button:active {
+    transform: scale(0.97);
+  }
+  .ui-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  .ui-button--primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .ui-button--secondary {
+    background: transparent;
+    color: var(--fg);
+  }
+
+  .ui-field {
+    display: grid;
+    gap: 0.375rem;
+  }
+  .ui-field label {
+    font-weight: 600;
+  }
+  .ui-field__hint {
+    color: var(--muted);
+  }
+  .ui-field__error {
+    color: var(--danger);
+    font-weight: 600;
+  }
+  .ui-field input {
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .ui-field input[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+
+  .ui-dialog {
+    margin: auto;
+    width: min(32rem, calc(100% - 2rem));
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .ui-dialog > * + * {
+    margin-top: 1rem;
+  }
+  .ui-dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+
+  .ui-toast {
+    position: fixed;
+    inset: auto 1rem 1rem;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .ui-toast__message {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    background: var(--fg);
+    color: var(--bg);
+    pointer-events: auto;
+  }
+}
