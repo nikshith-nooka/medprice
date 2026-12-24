@@ -72,6 +72,7 @@ Every source civic-stack reads, what it holds, and the reuse terms it states. Al
 - **URL:** https://rtionline.gov.in/request/allpa.php
 - **Date read:** 2026-12-24
 - **Contains:** heading "List of Public Authorities available in the Portal (Total - 2932)". (PLAN.md said 2,930 from 2026-12-23.)
+- **Parsed (2026-12-24, #9):** the page has 3,130 table rows; 207 authorities appear twice (as a heading and again under their ministry), leaving **2,923 distinct authorities, 9 fewer than the stated 2,932**. The 9 are not on the page. Stored in `data/public-authorities.json` with the HTML's SHA-256.
 - **Licence / reuse quote:** as 3a.
 - **Status:** **VERIFIED**
 
