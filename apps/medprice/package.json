@@ -6,7 +6,8 @@
     "build": "react-router build",
     "dev": "react-router dev",
     "typecheck": "wrangler types && react-router typegen && tsc",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "vitest run --root app/lib --reporter=verbose"
   },
   "dependencies": {
     "@civic/ui": "*",

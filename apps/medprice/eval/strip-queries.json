@@ -1,0 +1,605 @@
+{
+  "about": "Developer-written test set, NOT real user data. 100 strip texts written by the developer from data/jan-aushadhi.json (typos, swapped combination order, IP omitted, spacing and unit variants, three brand names). expected_drug_codes lists every row that is the same medicine; an empty list means no result should be shown and the brand-name message should appear. Queries alternate dev / held-out; only dev queries were looked at while tuning the matcher.",
+  "queries": [
+    {
+      "split": "dev",
+      "query": "Diclofenac Sodium 100mg SR tablet",
+      "expected_drug_codes": ["9"],
+      "note": "release written as SR"
+    },
+    {
+      "split": "held-out",
+      "query": "amikacin inj 250mg/2ml",
+      "expected_drug_codes": ["31"],
+      "note": "abbreviated form, slash volume"
+    },
+    {
+      "split": "dev",
+      "query": "Cefoperazone + Sulbactam 500mg + 500mg injection",
+      "expected_drug_codes": ["57"],
+      "note": "strengths after both names"
+    },
+    {
+      "split": "held-out",
+      "query": "cefuroxime axetil 500",
+      "expected_drug_codes": ["79"],
+      "note": "no unit, no form"
+    },
+    {
+      "split": "dev",
+      "query": "Ofloxacin 400 mg tab",
+      "expected_drug_codes": ["102"],
+      "note": "abbreviated form"
+    },
+    {
+      "split": "held-out",
+      "query": "Glibenclamide IP 2.5mg",
+      "expected_drug_codes": ["133"],
+      "note": "IP before strength"
+    },
+    {
+      "split": "dev",
+      "query": "ciprofloxacin infusion 200 mg",
+      "expected_drug_codes": ["165"],
+      "note": "infusion for injection"
+    },
+    {
+      "split": "held-out",
+      "query": "metronidazol 200",
+      "expected_drug_codes": ["201"],
+      "note": "typo, no unit"
+    },
+    {
+      "split": "dev",
+      "query": "Vitamin B Complex syrup",
+      "expected_drug_codes": ["232"],
+      "note": "no strength"
+    },
+    {
+      "split": "held-out",
+      "query": "Atenolol 50mg",
+      "expected_drug_codes": ["265"],
+      "note": "plain"
+    },
+    {
+      "split": "dev",
+      "query": "losarton 50 mg",
+      "expected_drug_codes": ["289"],
+      "note": "typo"
+    },
+    {
+      "split": "held-out",
+      "query": "Escitalopram Oxalate 10mg tablets",
+      "expected_drug_codes": ["321"],
+      "note": "salt suffix added"
+    },
+    {
+      "split": "dev",
+      "query": "Lignocaine 2% + adrenaline injection",
+      "expected_drug_codes": ["357"],
+      "note": "combination with percent"
+    },
+    {
+      "split": "held-out",
+      "query": "diethylcarbamazine citrate 50 mg",
+      "expected_drug_codes": ["386"],
+      "note": "salt suffix added"
+    },
+    {
+      "split": "dev",
+      "query": "Clopidogrel 75 mg + Atorvastatin 10 mg capsule",
+      "expected_drug_codes": ["420"],
+      "note": "combination order swapped"
+    },
+    {
+      "split": "held-out",
+      "query": "fenofibrate 160",
+      "expected_drug_codes": ["442"],
+      "note": "no unit"
+    },
+    {
+      "split": "dev",
+      "query": "Ursodeoxycholic acid 300mg",
+      "expected_drug_codes": ["466"],
+      "note": "plain"
+    },
+    {
+      "split": "held-out",
+      "query": "itopride hydrochloride 50mg",
+      "expected_drug_codes": ["491"],
+      "note": "salt suffix added"
+    },
+    {
+      "split": "dev",
+      "query": "Baclofen 10",
+      "expected_drug_codes": ["518"],
+      "note": "no unit"
+    },
+    {
+      "split": "held-out",
+      "query": "loratidine 10mg",
+      "expected_drug_codes": ["562"],
+      "note": "typo"
+    },
+    {
+      "split": "dev",
+      "query": "Terbutaline 1.25 Bromhexine 4 Guaifenesin 50 Menthol 2.5 syrup",
+      "expected_drug_codes": ["639"],
+      "note": "four salts, spelling variant"
+    },
+    {
+      "split": "held-out",
+      "query": "flupentixol 0.5mg",
+      "expected_drug_codes": ["677"],
+      "note": "decimal strength"
+    },
+    {
+      "split": "dev",
+      "query": "piroxicam injection 40mg",
+      "expected_drug_codes": ["710"],
+      "note": "form before strength"
+    },
+    {
+      "split": "held-out",
+      "query": "clotrimazole dusting powder 1%",
+      "expected_drug_codes": ["752"],
+      "note": "percent, label says dusting powder"
+    },
+    {
+      "split": "dev",
+      "query": "atracurium besilate 25 mg/2.5 ml injection",
+      "expected_drug_codes": ["797"],
+      "note": "besilate spelling"
+    },
+    {
+      "split": "held-out",
+      "query": "citicoline 500 mg tablet",
+      "expected_drug_codes": ["840"],
+      "note": "plain"
+    },
+    {
+      "split": "dev",
+      "query": "Glimepiride 1mg Metformin 500mg PR",
+      "expected_drug_codes": ["904"],
+      "note": "order swapped, PR"
+    },
+    {
+      "split": "held-out",
+      "query": "lidocaine gel 2%",
+      "expected_drug_codes": ["946"],
+      "note": "lidocaine for lignocaine"
+    },
+    {
+      "split": "dev",
+      "query": "ondansetron oral solution 2mg/5ml",
+      "expected_drug_codes": ["993"],
+      "note": "per 5 ml as slash"
+    },
+    {
+      "split": "held-out",
+      "query": "Sertraline 25",
+      "expected_drug_codes": ["1051"],
+      "note": "no unit"
+    },
+    {
+      "split": "dev",
+      "query": "moxifloxacin eye drops 0.5%",
+      "expected_drug_codes": ["1114"],
+      "note": "eye drops"
+    },
+    {
+      "split": "held-out",
+      "query": "cyclophosphamide 500mg inj",
+      "expected_drug_codes": ["1183"],
+      "note": "abbreviated form"
+    },
+    {
+      "split": "dev",
+      "query": "Triamcinolone 4 mg",
+      "expected_drug_codes": ["1227"],
+      "note": "spaced unit"
+    },
+    {
+      "split": "held-out",
+      "query": "donepezil hcl 5mg",
+      "expected_drug_codes": ["1298"],
+      "note": "hcl"
+    },
+    {
+      "split": "dev",
+      "query": "Phenobarbitone tab 60mg",
+      "expected_drug_codes": ["1375"],
+      "note": "abbreviated form"
+    },
+    {
+      "split": "held-out",
+      "query": "acitretin 25 mg capsules",
+      "expected_drug_codes": ["1497"],
+      "note": "capsules"
+    },
+    {
+      "split": "dev",
+      "query": "Clotrimazole 1% + Beclomethasone 0.025% cream",
+      "expected_drug_codes": ["754", "1522"],
+      "note": "two rows list this cream"
+    },
+    {
+      "split": "held-out",
+      "query": "cefoperazone 1g sulbactam 500mg",
+      "expected_drug_codes": ["1551"],
+      "note": "gram strength"
+    },
+    {
+      "split": "dev",
+      "query": "clobetasol propionate 0.05% neomycin 0.5% cream",
+      "expected_drug_codes": ["1577"],
+      "note": "two percents"
+    },
+    {
+      "split": "held-out",
+      "query": "divalproex 500",
+      "expected_drug_codes": ["1602"],
+      "note": "no unit"
+    },
+    {
+      "split": "dev",
+      "query": "formoterol 6 mcg budesonide 400 mcg inhaler",
+      "expected_drug_codes": ["1627", "1630"],
+      "note": "mcg; inhaler and powder for inhalation rows"
+    },
+    {
+      "split": "held-out",
+      "query": "Hydroxyzine 25mg",
+      "expected_drug_codes": ["1662"],
+      "note": "plain"
+    },
+    {
+      "split": "dev",
+      "query": "levosalbutamol 100mcg beclomethasone 50mcg rotacaps",
+      "expected_drug_codes": ["1687"],
+      "note": "rotacaps"
+    },
+    {
+      "split": "held-out",
+      "query": "nicorandil 10 mg",
+      "expected_drug_codes": ["1718"],
+      "note": "plain"
+    },
+    {
+      "split": "dev",
+      "query": "Paracetamol 500 + Chlorzoxazone 250",
+      "expected_drug_codes": ["1752"],
+      "note": "no units"
+    },
+    {
+      "split": "held-out",
+      "query": "rosuvastatin 40",
+      "expected_drug_codes": ["1784"],
+      "note": "no unit"
+    },
+    {
+      "split": "dev",
+      "query": "Amlodipine 5mg Telmisartan 80mg",
+      "expected_drug_codes": ["1811"],
+      "note": "order swapped"
+    },
+    {
+      "split": "held-out",
+      "query": "silodosin 8mg caps",
+      "expected_drug_codes": ["1866"],
+      "note": "abbreviated form"
+    },
+    {
+      "split": "dev",
+      "query": "artesunate 120 mg injection",
+      "expected_drug_codes": ["1889"],
+      "note": "plain"
+    },
+    {
+      "split": "held-out",
+      "query": "aripiprazole 20mg",
+      "expected_drug_codes": ["1914"],
+      "note": "plain"
+    },
+    {
+      "split": "dev",
+      "query": "doxepin hydrochloride 25 mg capsule",
+      "expected_drug_codes": ["1941"],
+      "note": "salt suffix added"
+    },
+    {
+      "split": "held-out",
+      "query": "Biphasic Insulin Lispro 100 IU/ml",
+      "expected_drug_codes": ["1964"],
+      "note": "IU per ml"
+    },
+    {
+      "split": "dev",
+      "query": "ceftazidime 1000mg tazobactam 125mg injection",
+      "expected_drug_codes": ["1990"],
+      "note": "data spells tazobactum"
+    },
+    {
+      "split": "held-out",
+      "query": "minoxidil 10 mg tablet",
+      "expected_drug_codes": ["2016"],
+      "note": "tablet vs topical solution"
+    },
+    {
+      "split": "dev",
+      "query": "paracetamol 325 domperidone 10",
+      "expected_drug_codes": ["2043"],
+      "note": "order swapped, no units"
+    },
+    {
+      "split": "held-out",
+      "query": "aspirin 75 atorvastatin 20 caps",
+      "expected_drug_codes": ["2074"],
+      "note": "order swapped"
+    },
+    {
+      "split": "dev",
+      "query": "dabigatran etexilate 75mg",
+      "expected_drug_codes": ["2098"],
+      "note": "plain"
+    },
+    {
+      "split": "held-out",
+      "query": "mometasone nasal spray 0.05%",
+      "expected_drug_codes": ["2120"],
+      "note": "nasal spray"
+    },
+    {
+      "split": "dev",
+      "query": "zinc sulfate dispersible 20 mg",
+      "expected_drug_codes": ["2143"],
+      "note": "sulfate vs sulphate"
+    },
+    {
+      "split": "held-out",
+      "query": "evogliptin 5 metformin 500 sr",
+      "expected_drug_codes": ["2166"],
+      "note": "SR"
+    },
+    {
+      "split": "dev",
+      "query": "paroxetine CR 25mg",
+      "expected_drug_codes": ["2188"],
+      "note": "CR for prolonged release"
+    },
+    {
+      "split": "held-out",
+      "query": "perindopril 4mg indapamide 1.25mg",
+      "expected_drug_codes": ["2211"],
+      "note": "plain combination"
+    },
+    {
+      "split": "dev",
+      "query": "alogliptin 25",
+      "expected_drug_codes": ["2287"],
+      "note": "no unit"
+    },
+    {
+      "split": "held-out",
+      "query": "memantine 5mg donepezil 5mg",
+      "expected_drug_codes": ["2310"],
+      "note": "order swapped"
+    },
+    {
+      "split": "dev",
+      "query": "nintedanib 150 mg capsule",
+      "expected_drug_codes": ["2333"],
+      "note": "plain"
+    },
+    {
+      "split": "held-out",
+      "query": "valaciclovir 500mg",
+      "expected_drug_codes": ["2356"],
+      "note": "INN spelling"
+    },
+    {
+      "split": "dev",
+      "query": "carbimazole 20 mg",
+      "expected_drug_codes": ["2401"],
+      "note": "plain"
+    },
+    {
+      "split": "held-out",
+      "query": "hydrocortisone acetate cream 1%",
+      "expected_drug_codes": ["2423"],
+      "note": "percent"
+    },
+    {
+      "split": "dev",
+      "query": "nebivolol 2.5 amlodipine 2.5",
+      "expected_drug_codes": ["2445"],
+      "note": "no units"
+    },
+    {
+      "split": "held-out",
+      "query": "salmeterol 50 fluticasone propionate 500 rotacap",
+      "expected_drug_codes": ["2467"],
+      "note": "rotacap"
+    },
+    {
+      "split": "dev",
+      "query": "vortioxetine 5 mg",
+      "expected_drug_codes": ["2489"],
+      "note": "plain"
+    },
+    {
+      "split": "held-out",
+      "query": "calamine aloe vera lotion",
+      "expected_drug_codes": ["2511"],
+      "note": "partial composition"
+    },
+    {
+      "split": "dev",
+      "query": "deflazacort suspension 6mg/5ml",
+      "expected_drug_codes": ["2533"],
+      "note": "per 5 ml"
+    },
+    {
+      "split": "held-out",
+      "query": "ferric carboxymaltose 50 mg/ml inj",
+      "expected_drug_codes": ["2555"],
+      "note": "per ml"
+    },
+    {
+      "split": "dev",
+      "query": "albendazole 200 ivermectin 1.5 suspension",
+      "expected_drug_codes": ["2577"],
+      "note": "order swapped"
+    },
+    {
+      "split": "held-out",
+      "query": "lobeglitazone 0.5mg",
+      "expected_drug_codes": ["2601"],
+      "note": "decimal"
+    },
+    {
+      "split": "dev",
+      "query": "povidone iodine 5% spray",
+      "expected_drug_codes": ["2623"],
+      "note": "percent spray"
+    },
+    {
+      "split": "held-out",
+      "query": "tofacitinib 10",
+      "expected_drug_codes": ["2645"],
+      "note": "no unit"
+    },
+    {
+      "split": "dev",
+      "query": "cariprazine 1.5mg",
+      "expected_drug_codes": ["2667"],
+      "note": "decimal"
+    },
+    {
+      "split": "held-out",
+      "query": "feracrylum 1% solution",
+      "expected_drug_codes": ["2689"],
+      "note": "percent"
+    },
+    {
+      "split": "dev",
+      "query": "naproxen 500 esomeprazole 20",
+      "expected_drug_codes": ["2711"],
+      "note": "no units"
+    },
+    {
+      "split": "held-out",
+      "query": "rivastigmine 1.5 mg capsule",
+      "expected_drug_codes": ["2733"],
+      "note": "capsule vs patch"
+    },
+    {
+      "split": "dev",
+      "query": "teneligliptin 20 dapagliflozin 10 metformin 1000 SR",
+      "expected_drug_codes": ["2755"],
+      "note": "three salts, SR"
+    },
+    {
+      "split": "held-out",
+      "query": "buspirone 5mg",
+      "expected_drug_codes": ["2800"],
+      "note": "data prints (5 Mg)"
+    },
+    {
+      "split": "dev",
+      "query": "imipramine 25mg diazepam 5mg",
+      "expected_drug_codes": ["2822"],
+      "note": "data prints (25/5 Mg)"
+    },
+    {
+      "split": "held-out",
+      "query": "opipramol 50",
+      "expected_drug_codes": ["2843", "2844"],
+      "note": "two rows list it"
+    },
+    {
+      "split": "dev",
+      "query": "trifluoperazine 2.5 trihexyphenidyl 1",
+      "expected_drug_codes": ["2866"],
+      "note": "data prints (2.5/1 Mg)"
+    },
+    {
+      "split": "held-out",
+      "query": "olopatadine 5mg tablet",
+      "expected_drug_codes": ["2888"],
+      "note": "data prints Tab"
+    },
+    {
+      "split": "dev",
+      "query": "Aceclofenac 100mg and Paracetamol 325mg Tablets",
+      "expected_drug_codes": ["1"],
+      "note": "exact copy of the list"
+    },
+    {
+      "split": "held-out",
+      "query": "paracetamol 325 + aceclofenac 100",
+      "expected_drug_codes": ["1"],
+      "note": "order swapped"
+    },
+    {
+      "split": "dev",
+      "query": "Paracetamol 650",
+      "expected_drug_codes": ["511"],
+      "note": "no unit"
+    },
+    {
+      "split": "held-out",
+      "query": "paracetmol 500mg",
+      "expected_drug_codes": ["23"],
+      "note": "typo"
+    },
+    {
+      "split": "dev",
+      "query": "Rabeprazole 20 mg + Mosapride 15 mg",
+      "expected_drug_codes": ["2895"],
+      "note": "data prints (20 Mg)"
+    },
+    {
+      "split": "held-out",
+      "query": "amoxycilin 500 clavulanic 125",
+      "expected_drug_codes": ["39"],
+      "note": "typo, clavulanic vs potassium clavulanate"
+    },
+    {
+      "split": "dev",
+      "query": "Telmisartan 40 Amlodipine 5",
+      "expected_drug_codes": ["417"],
+      "note": "no units"
+    },
+    {
+      "split": "held-out",
+      "query": "Thyroxine 50 mcg",
+      "expected_drug_codes": ["1221"],
+      "note": "mcg"
+    },
+    {
+      "split": "dev",
+      "query": "Pantoprazole 40 gastro resistant",
+      "expected_drug_codes": ["212"],
+      "note": "gastro-resistant"
+    },
+    {
+      "split": "held-out",
+      "query": "Dolo 650",
+      "expected_drug_codes": [],
+      "note": "brand name: expect no results and the brand message"
+    },
+    {
+      "split": "dev",
+      "query": "Crocin Advance",
+      "expected_drug_codes": [],
+      "note": "brand name: expect no results and the brand message"
+    },
+    {
+      "split": "held-out",
+      "query": "Pan 40",
+      "expected_drug_codes": [],
+      "note": "brand name: expect no results and the brand message"
+    }
+  ]
+}
