@@ -1,12 +1,10 @@
 {
-  "name": "civic-stack",
+  "name": "medprice",
   "private": true,
   "type": "module",
   "workspaces": [
     "apps/*",
-    "packages/ui",
-    "packages/search",
-    "packages/push"
+    "packages/ui"
   ],
   "packageManager": "npm@11.19.0",
   "engines": {

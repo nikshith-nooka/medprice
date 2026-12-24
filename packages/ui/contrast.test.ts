@@ -36,19 +36,6 @@ function tokens(css: string, scheme: "light" | "dark") {
 
 // [text, background, minimum]: 4.5 for text, 3 for focus rings and borders.
 const pairs: Record<string, Array<[string, string, number]>> = {
-  rti: [
-    ["fg", "bg", 4.5],
-    ["muted", "bg", 4.5],
-    ["link", "bg", 4.5],
-    ["danger", "bg", 4.5],
-    ["on-accent", "accent", 4.5],
-    ["fg", "surface", 4.5],
-    ["link", "surface", 4.5],
-    ["danger", "surface", 4.5],
-    ["accent", "bg", 3],
-    ["border", "bg", 3],
-    ["focus", "bg", 3],
-  ],
   medprice: [
     ["fg", "bg", 4.5],
     ["muted", "bg", 4.5],
