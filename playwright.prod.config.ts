@@ -7,6 +7,7 @@ import { defineConfig } from "@playwright/test";
 const apps = [
   { name: "rti", port: 4174 },
   { name: "medprice", port: 4175 },
+  { name: "home", port: 4176 },
 ];
 
 export default defineConfig({
@@ -18,7 +19,7 @@ export default defineConfig({
   })),
   webServer: apps.map(({ name, port }) => ({
     command: `npm run build -w @civic/${name} && npm exec -w @civic/${name} -- vite preview --port ${port} --strictPort`,
-    url: `http://localhost:${port}/_ui`,
+    url: `http://localhost:${port}${name === "home" ? "/" : "/_ui"}`,
     timeout: 180_000,
     reuseExistingServer: false,
   })),

@@ -19,7 +19,10 @@ const ROUTES: Record<string, string[]> = {
     "/api/reminders",
   ],
   medprice: ["/", "/?q=paracetamol", "/m/264", "/m/999999", "/_ui", "/nope"],
+  home: ["/", "/nope"],
 };
+// The homepage ships no JavaScript: script-src 'none' and no nonce.
+const NO_SCRIPTS = new Set(["home"]);
 const isPage = (path: string) => !path.startsWith("/api/");
 
 async function headersOf(request: APIRequestContext, path: string) {
@@ -37,10 +40,17 @@ for (const app of Object.keys(ROUTES)) {
       const csp = a.h["content-security-policy"] ?? "";
       const scriptSrc = /script-src([^;]*)/.exec(csp)?.[1] ?? "";
       const nonce = /'nonce-([^']+)'/.exec(scriptSrc)?.[1];
-      expect(nonce, "script-src nonce").toBeTruthy();
       expect(scriptSrc).not.toContain("'unsafe-inline'");
-      expect(b.h["content-security-policy"]).not.toContain(`'nonce-${nonce}'`);
-      expect(csp).toContain("object-src 'none'");
+      if (NO_SCRIPTS.has(app)) {
+        expect(scriptSrc.trim()).toBe("'none'");
+        expect(csp).toContain("default-src 'none'");
+      } else {
+        expect(nonce, "script-src nonce").toBeTruthy();
+        expect(b.h["content-security-policy"]).not.toContain(
+          `'nonce-${nonce}'`,
+        );
+        expect(csp).toContain("object-src 'none'");
+      }
       expect(csp).toContain("frame-ancestors 'none'");
       expect(a.h["x-content-type-options"]).toBe("nosniff");
       expect(a.h["referrer-policy"]).toBe("strict-origin-when-cross-origin");
@@ -48,10 +58,13 @@ for (const app of Object.keys(ROUTES)) {
       expect(a.h["strict-transport-security"]).toBe("max-age=31536000");
       if (!isPage(path)) return;
 
-      // Every script tag carries this response's nonce.
+      // Every script tag carries this response's nonce (none on the homepage).
       const tags = a.body.match(/<script\b[^>]*>/g) ?? [];
-      expect(tags.length).toBeGreaterThan(0);
-      for (const tag of tags) expect(tag).toContain(`nonce="${nonce}"`);
+      if (NO_SCRIPTS.has(app)) expect(tags).toEqual([]);
+      else {
+        expect(tags.length).toBeGreaterThan(0);
+        for (const tag of tags) expect(tag).toContain(`nonce="${nonce}"`);
+      }
 
       const violations: string[] = [];
       page.on("console", (m) => {
