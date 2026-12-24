@@ -28,6 +28,34 @@ jobs:
       # On PRs only packages changed since the base branch run; main runs everything.
       - run: npx turbo run typecheck lint test build ${{ github.event_name == 'pull_request' && '--affected' || '' }}
 
+  # Axe (390/1280, light/dark) and keyboard checks on each app's /_ui.
+  # Any axe violation fails the expect in e2e/ui-demo.spec.ts, so the job fails.
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx turbo run build
+      - id: playwright
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      # Downloads Chromium only on a cache miss; always installs the OS packages.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e -- --reporter=list,html
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
   python:
     runs-on: ubuntu-latest
     defaults:
