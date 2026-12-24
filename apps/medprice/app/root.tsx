@@ -1,8 +1,19 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import {
+  isRouteErrorResponse,
+  Link,
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+} from "react-router";
+import type { Route } from "./+types/root";
+import { Shell } from "./blister";
 import "./app.css";
 
 // Preload the body font so text paints in it first time.
 export const links = () => [
+  { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
   {
     rel: "preload",
     href: "/fonts/schibsted-grotesk-latin-400-normal.woff2",
@@ -21,7 +32,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body>
+      <body className="flex min-h-dvh flex-col">
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -32,4 +43,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   return <Outlet />;
+}
+
+export function meta({ error }: Route.MetaArgs): Route.MetaDescriptors {
+  return error ? [{ title: "Page not found · MedPrice" }] : [];
+}
+
+export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  const missing = isRouteErrorResponse(error) && error.status === 404;
+  return (
+    <Shell>
+      <h1 className="text-3xl">
+        {missing ? "There’s no page here" : "This page didn’t load"}
+      </h1>
+      <p className="mt-4">
+        <Link to="/">Search by the composition on your strip</Link>.
+      </p>
+    </Shell>
+  );
 }

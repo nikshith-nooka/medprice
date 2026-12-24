@@ -29,6 +29,8 @@ test("skip link, field errors, dialog and toast work from the keyboard", async (
   page,
 }) => {
   await page.goto("/_ui");
+  // Wait for hydration: a click before it submits the form natively.
+  await page.waitForLoadState("networkidle");
   await page.keyboard.press("Tab");
   await expect(
     page.getByRole("link", { name: "Skip to content" }),
