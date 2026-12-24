@@ -25,6 +25,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx prettier --check .
+      - run: npm audit --omit=dev --audit-level=high
       # On PRs only packages changed since the base branch run; main runs everything.
       - run: npx turbo run typecheck lint test build ${{ github.event_name == 'pull_request' && '--affected' || '' }}
 
@@ -55,6 +56,25 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  # Security headers on every route of the built Workers (vite preview runs workerd).
+  e2e-prod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: playwright
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e:prod -- --reporter=list
 
   python:
     runs-on: ubuntu-latest

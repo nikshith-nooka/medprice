@@ -32,6 +32,8 @@ export function securityHeaders(nonce: string, dev = false): HeadersInit {
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy":
       "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+    // No includeSubDomains/preload: other nikshith.cv subdomains are not ours to pin.
+    "Strict-Transport-Security": "max-age=31536000",
   };
 }
 

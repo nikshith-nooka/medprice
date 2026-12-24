@@ -7,6 +7,7 @@ const apps = [
 
 export default defineConfig({
   testDir: "e2e",
+  testIgnore: "prod-headers.spec.ts", // playwright.prod.config.ts
   projects: apps.map(({ name, port }) => ({
     name,
     use: { baseURL: `http://localhost:${port}` },
