@@ -1,0 +1,308 @@
+Annexure
+
+The list of 2110 generic medicines under PMBJP till 31.12.2025
+
+S. No.     Drug          Generic Name of Item                                                            Unit Size
+           Code
+
+1          1             Aceclofenac 100mg and Paracetamol 325mg Tablets                                 10's
+
+2          2             Aceclofenac Tablets IP 100 mg                                                   10's
+
+3          3             Pregabalin Capsules IP 75 mg                                                    10's
+
+4          5             Aspirin Gastro-resistant Tablets IP 150 mg                                      14's
+
+5          6             Chlorzoxazone 500mg, Diclofenac 50mg and Paracetamol                            10's
+                         325mg Tablets
+
+6          7             Diclofenac Gel IP 1.16%w/w (Diclofenac Diethylamine)                            15 g
+
+7          8             Serratiopeptidase 10mg and Diclofenac Sodium 50mg Tablets                       10's
+
+8          9             Diclofenac Sodium Prolonged Release Tablets IP 100 mg                           10's
+
+9          10            Diclofenac Sodium Injection IP 25mg per ml                                      3 ml
+
+10         11            Diclofenac Gastro     -Resistant Tablets IP 50 mg                               10's
+
+11         12            Etoricoxib Tablets IP 120 mg                                                    10's
+
+12         13            Etoricoxib Tablets IP 90 mg                                                     10's
+
+13         14            Ibuprofen 400mg and Paracetamol 325mg Tablets IP                                10's
+
+14         15            Ibuprofen Tablets IP 200 mg                                                     10's
+
+15         16            Ibuprofen Tablets IP 400 mg                                                     15's
+
+16         17            Indomethacin Capsules IP 25 mg                                                  10's
+
+17         18            Azithromycin Tablets IP 250 mg                                                  6's
+
+18         19            Nimesulide 100mg and Paracetamol 325mg Tablets                                  10's
+
+19         20            Nimesulide Tablets 100 mg                                                       10's
+
+20         21            Diclofenac Sodium 50mg and Paracetamol 325mg Tablets IP                         10's
+
+21         22            Paracetamol Paediatric Oral Suspension IP 125 mg per 5 ml                       60 ml
+
+22         23            Paracetamol Tablets IP 500 mg                                                   10'sS. No.     Drug         Generic Name of Item                                                        Unit Size
+           Code
+
+93         99           Norfloxacin Tablets IP 400 mg                                               10's
+
+94         100          Ofloxacin 200mg and Ornidazole 500mg Tablets IP                             10's
+
+95         101          Ofloxacin Tablets IP 200mg                                                  10's
+
+96         102          Ofloxacin Tablets IP 400mg                                                  10's
+
+97         103          Piperacillin 4000mg and Tazobactum 500mg Injection IP                       Vial & Wfi
+
+98         105          Roxithromycin Tablets IP 150 mg                                             10's
+
+99         106          Roxithromycin Tablets IP 300 mg                                             10's
+
+100        107          Tinidazole Tablets IP 300 mg                                                10's
+
+101        108          Tinidazole Tablets IP 500 mg                                                10's
+
+102        109          Vancomycin Hydrochloride for Intravenous Infusion IP 500                    Vial & Wfi
+                        mg
+
+103        110          Adapalene Gel 0.1%w/w                                                       15 gm tubes
+
+104        112          Beclomethasone Dipropionate 0.025%w/w, Clotrimazole                         15 g tubes
+                        1%w/w and Gentamicin Sulphate 0.1%w/w Cream
+
+105        113          Beclomethasone 0.025%w/w and Neomycin 0.5%w/w Cream                         15g tube
+
+106        115          Calamine Lotion IP                                                          100 ml
+
+107        117          Chlorhexidine Mouthwash IP 0.2 % w/v                                        100 ml
+
+108        118          Clobetasol Propionate Cream IP 0.05 % w/w                                   15 gm Tube
+
+109        120          Fusidic Acid Cream IP 2% w/w                                                5 gm Tube
+
+110        122          Ketoconazole Lotion 2% w/v                                                  100 ml Bottle
+
+111        124          Povidone Iodine Ointment 5% w/w                                             250 gm
+                                                                                                    tubes/Jar
+
+112        125          Povidone Iodine Ointment 5% w/w                                             15 gm tubes
+
+113        126          Povidone   -Iodine Solution IP 10 % w/v                                     500 ml
+
+114        127          Povidone   -Iodine Solution IP 5 % w/v                                      100 ml
+
+115        129          Povidone Iodine Solution 7.5% w/v                                           500 ml
+
+116        131          Silver Sulphadiazine 1% w/w, Chlorhexidine Gluconate 0.2%                   20 gmS. No.     Drug         Generic Name of Item                                                        Unit Size
+           Code
+
+                        w/w, Allantoin 0.1% w/w, Aloe vera 15% w/w Cream
+
+117        132          Silver Sulphadiazine 1% w/w, Chlorhexidine Gluconate 0.2%                   500 gm
+                        w/w, Allantoin 0.1% w/w, Aloe vera 15% w/w Cream
+
+118        133          Glibenclamide Tablets IP 2.5 mg                                             10's
+
+119        134          Glibenclamide Tablets IP 5 mg                                               10's
+
+120        135          Gliclazide Tablets IP 40 mg                                                 10's
+
+121        136          Gliclazide Tablets IP 80 mg                                                 10's
+
+122        137          Glimepiride Tablets IP 1mg                                                  10's
+
+123        138          Glimepiride Tablets IP 2mg                                                  10's
+
+124        141          Glipizide Tablet IP 5 mg                                                    10's
+
+125        142          Soluble Insulin Injection IP 40 IU per ml (R-DNA Origin)                    10 ml Vial
+
+126        143          Insulin Injection IP 40 IU per ml (Insulin Human Soluble                    10 ml Vial
+                        30% and Isophane 70%)
+
+127        144          Metformin Hydrochloride Sustained Release Tablets IP 1000                   10's
+                        mg
+
+128        145          Metformin Hydrochloride Tablets IP 500mg                                    10's
+
+129        147          Pioglitazone Tablets IP 30mg                                                10's
+
+130        150          Pioglitazone 15mg and Metformin 500mg Sustained Release                     10's
+                        Tablets
+
+131        152          Bleomycin Injection IP 15 IU                                                Vial
+
+132        153          Cisplatin Injection IP 10 mg per10ml                                        Vial
+
+133        154          Cisplatin Injection 50mg per 50ml                                           Vial
+
+134        156          Doxorubicin Injection IP 50mg (2mg per ml)                                  Vial
+
+135        158          Etoposide Injection IP 100 mg per 5 ml                                      Vial
+
+136        159          Gemcitabine Injection IP 1000mg                                             Vial
+
+137        160          Gemcitabine Injection IP 200mg                                              Vial
+
+138        163          Tamoxifen Citrate Tablets IP 10 mg                                          10'sS. No.     Drug         Generic Name of Item                                                         Unit Size
+           Code
+
+235        298          Telmisartan 40mg and Hydrochlorothiazide 12.5mg Tablets                      10's
+                        IP
+
+236        299          Telmisartan Tablets IP 20mg                                                  10's
+
+237        300          Telmisartan Tablets IP 40mg                                                  10's
+
+238        301          Tranexamic Acid Tablets IP  500 mg                                           10's
+
+239        302          Tranexamic Acid Injection IP 500 mg (100mg per ml)                           5 ml Amp.
+
+240        304          α-β Arteether Injection 150 mg                                               2 ml Ampoule
+
+241        305          Chloroquine Phosphate Tablets IP 250 mg                                      10's
+
+242        311          Disodium Hydrogen Citrate Syrup (Alkalyser) 1.4 gm per 5                     100 ml
+                        ml
+
+243        312          Oral Rehydration Salts IP 20.5g Sachet (WHO Formula)                         1's
+
+244        313          Alprazolam Tablets IP 0.25 mg                                                10's
+
+245        314          Alprazolam Tablets IP 0.5 mg                                                 10's
+
+246        316          Betahistine Tablets IP 8 mg                                                  10's
+
+247        317          Carbamazepine Tablets IP 100 mg                                              10's
+
+248        319          Clonazepam Tablets IP 0.5 mg                                                 10's
+
+249        320          Diazepam Tablets IP 5 mg                                                     10's
+
+250        321          Escitalopram Tablets IP 10 mg                                                10's
+
+251        322          Escitalopram Tablets IP 20 mg                                                10's
+
+252        323          Flunarizine Tablets IP 10 mg                                                 10's
+
+253        324          Flunarizine Tablets IP 5 mg                                                  10's
+
+254        325          Fluoxetine Hydrochloride Capsules IP 20mg                                    10's
+
+255        326          Methyl Ergometrine Tablets IP 0.125 mg                                       10's
+
+256        327          Phenytoin Tablets IP 100 mg                                                  100's in Bottle
+
+257        328          Prochlorperazine Tablets IP 5 mg                                             10's
+
+258        329          Prednisolone Tablets IP 5 mg                                                 15'sS. No.     Drug         Generic Name of Item                                                        Unit Size
+           Code
+
+691        1123         Clomipramine Hydrochloride Sustained release Tablets 75mg                   10's
+
+692        1124         Fluvoxamine Maleate Tablets IP 100mg                                        10's
+
+693        1125         Aripiprazole Tablets IP 5mg                                                 10's
+
+694        1129         Teneligliptin 20mg and Metformin Hydrochloride 500mg                        10's
+                        (Sustained Release) Tablets IP
+
+695        1130         Teneligliptin 20mg and Metformin Hydrochloride 1000mg                       10's
+                        (Sustained Release) Tablets IP
+
+696        1131         Natural Micronised Progesterone Capsules 200mg                              10's
+
+697        1135         Diacerein 50mg and Glucosamine Sulphate 750mg Tablets                       10's
+
+698        1149         Lisinopril Tablets IP 10mg                                                  15's
+
+699        1152         Carbamazepine Prolonged-release Tablets IP 200mg                            10's
+
+700        1154         Diethylcarbamazine Citrate Tablets IP 100mg                                 30's
+
+701        1156         Metoprolol Succinate 25mg (Extended Release) and                            7's
+                        Amlodipine Besilate 5mg Tablets IP
+
+702        1157         Doxylamine Succinate 20mg and Pyridoxine Hydrochloride                      10's
+                        20mg Tablets
+
+703        1162         Betamethasone Cream IP 0.1 % w/w                                            20 gm
+
+704        1164         Nandrolone Decanoate Injection IP 50 mg per ml                              2 ml
+
+705        1166         Mefenamic Acid Tablets 250 mg                                               10's
+
+706        1167         Mefenamic Acid Tablets 500 mg                                               10's
+
+707        1168         Ketorolac Injection IP 30mg per ml                                          1 ml
+
+708        1170         Acetylcysteine Injection 200 mg per ml                                      2 ml Ampoules
+
+709        1178         5-Flurouracil Injection 500mg                                               10 ml
+
+710        1181         Carboplatin Injection IP 150mg                                              15 ml Vial
+
+711        1182         Carboplatin Injection IP 450mg                                              45 ml Vial
+
+712        1183         Cyclophosphamide Injection IP 500 mg                                        VIAL
+
+713        1186         Cyclosporin Capulses IP 25mg                                                5'sS. No.     Drug         Generic Name of Item                                                        Unit Size
+           Code
+
+805        1448         Lamotrigine Dispersible Tablets IP 100mg                                    10's
+
+806        1449         Enzyme syrup mixed fruit flavour                                            200 ml
+
+807        1450         Pyrantel Pamoate Oral Suspension IP 250mg per 5ml                           10 ml
+
+808        1451         Theophylline Prolonged-release Tablets IP 400 mg                            10's
+
+809        1452         Pyridoxine Hydrochloride Sustained release tablets 100mg                    10's
+
+810        1453         Levetiracetam Oral Solution IP 100mg                                        100 ml
+
+811        1454         Terbutaline 1.25mg, Ambroxol 15mg, Guaiphenesin 50mg                        100 ml
+                        per 5ml Syrup with Menthol base
+
+812        1455         L-Arginine Granules 3g                                                      5 gm
+
+813        1456         Itraconazole Capsules 200 mg                                                4's
+
+814        1457         Luliconazole Cream IP 1% w/w                                                10 gms tube
+
+815        1458         Sodium Chloride Injection IP 0.9%w/v                                        500 ml IV Fluid
+                                                                                                    Plastic
+                                                                                                    Container
+
+816        1459         Janaushadhi Poshan (Malt based food, 500gm)                                 1's Screw Cap
+                                                                                                    Plastic Jar
+
+2111       1460         Insulin Pen                                                                 1's
+
+817        1461         Vildagliptin Tablets IP 50mg                                                15's
+
+818        1462         Vildagliptin 50mg and Metformin Hydrochloride 500mg                         15's
+                        Tablets IP
+
+819        1463         Vildagliptin 50mg and Metformin Hydrochloride 1000mg                        15's
+                        Tablets IP
+
+820        1464         Janaushadhi Protein Bar (35 gm)                                             1's Bar
+
+821        1465         Janaushadhi Immunity Bar (10 gm)                                            1's Bar
+
+822        1466         Janaushadhi Protein Powder (Vanilla) 250 gm                                 1's Tin 250g
+
+823        1467         Janaushadhi Protein Powder (Kesar Pista) 250 gm                             1's Tin 250g
+
+824        1471         Janaushadhi Poshan (Malt based food with Cocoa, 500gm)                      1's Screw Cap
+                                                                                                    Plastic Jar
+
+825        1472         Janaushadhi Janani (Vanilla) 250 gm                                         1's Tin 250g
