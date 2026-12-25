@@ -1,0 +1,48 @@
+name: Lighthouse
+
+# Lighthouse (mobile) on the production build served by `vite preview`, which
+# runs the built Worker in workerd, as playwright.prod.config.ts does.
+# Thresholds are in lighthouserc.json. Reports are kept as a workflow artifact
+# only; nothing is uploaded to Lighthouse's public temporary storage.
+
+on:
+  pull_request:
+    paths:
+      - apps/medprice/**
+      - lighthouserc.json
+      - .github/workflows/lighthouse.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @civic/medprice
+      - run: npx --yes @lhci/cli@0.18.0 autorun
+      # Median scores per page in the job summary.
+      - if: always()
+        run: |
+          [ -f .lighthouseci/manifest.json ] || exit 0
+          {
+            echo "| Page | Performance | Accessibility | Best practices |"
+            echo "|---|---|---|---|"
+            jq -r '.[] | select(.isRepresentativeRun) | "| \(.url | sub("http://localhost:4175"; "")) | \(.summary.performance) | \(.summary.accessibility) | \(.summary["best-practices"]) |"' .lighthouseci/manifest.json
+          } >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse
+          path: .lighthouseci/
+          retention-days: 14
