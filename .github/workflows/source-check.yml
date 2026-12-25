@@ -1,0 +1,57 @@
+name: Source check
+
+# Downloads the PIB Jan Aushadhi PDF again and compares its SHA-256, page count
+# and row count with data/jan-aushadhi.json's meta
+# (packages/ingest/civic_ingest/source_check.py). If it changed, or could not be
+# read, it opens an issue labelled "data", or comments on the open one. On a PR
+# that edits the check it only writes the job summary.
+
+on:
+  schedule:
+    - cron: "23 3 * * 1" # Mondays 03:23 UTC, 08:53 IST
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/source-check.yml
+      - packages/ingest/civic_ingest/source_check.py
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: pip install -e packages/ingest
+      # Exit 0 unchanged, 3 changed, 4 the PDF could not be read; anything
+      # else is a crash and fails the job below.
+      - id: check
+        run: |
+          set +e
+          python -m civic_ingest.source_check --report report.md
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - run: cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - if: (steps.check.outputs.code == '3' || steps.check.outputs.code == '4') && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: "Weekly source check: the Jan Aushadhi PDF needs a look"
+        run: |
+          gh label create data --color 0e8a16 --description "Data sources and ingested data" 2>/dev/null || true
+          n=$(gh issue list --label data --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file report.md
+          else
+            gh issue create --title "$TITLE" --label data --body-file report.md
+          fi
+      # An unreadable PDF leaves the run red as well as the issue. Not on PRs:
+      # a blocked runner should not turn a PR red; its job summary still says so.
+      - if: steps.check.outputs.code != '0' && steps.check.outputs.code != '3' && !(github.event_name == 'pull_request' && steps.check.outputs.code == '4')
+        run: |
+          echo "::error::Source check exit ${{ steps.check.outputs.code }}; see the job summary."
+          exit 1
