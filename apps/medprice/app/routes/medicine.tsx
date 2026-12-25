@@ -195,7 +195,7 @@ export function ErrorBoundary({ params }: Route.ErrorBoundaryProps) {
   const missing = isRouteErrorResponse(error) && error.status === 404;
   return (
     <Shell>
-      <h1 className="text-3xl">
+      <h1 className="oops">
         {missing
           ? `No medicine with drug code ${params.drugCode}`
           : "This medicine page didn’t load"}

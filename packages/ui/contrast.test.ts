@@ -46,6 +46,11 @@ const pairs: Record<string, Array<[string, string, number]>> = {
     ["muted", "surface", 4.5],
     ["accent", "surface", 4.5],
     ["danger", "surface", 4.5],
+    // The brighter foil of a strip, and the sticker on a matching pocket.
+    ["fg", "strip", 4.5],
+    ["muted", "strip", 4.5],
+    ["accent", "strip", 4.5],
+    ["on-sticker", "sticker", 4.5],
     ["border", "bg", 3],
     ["focus", "bg", 3],
   ],

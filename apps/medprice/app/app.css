@@ -4,8 +4,11 @@
 @import "tailwindcss";
 @import "@civic/ui/ui.css";
 
-/* Self-hosted OFL font (licence in public/fonts), Latin subset;
-   unicode-range from @fontsource 5.3. */
+/* Self-hosted OFL fonts (licences in public/fonts), Latin subset;
+   unicode-range from @fontsource 5.3.
+   Schibsted Grotesk: reading text. Big Shoulders Display: what a strip
+   prints big (names, strengths). Doto: what gets stamped on afterwards
+   (the typed composition, drug code, list date). */
 @font-face {
   font-family: "Schibsted Grotesk";
   font-weight: 400;
@@ -39,50 +42,100 @@
   size-adjust: 104.4907%;
 }
 
-@theme {
-  --font-sans: "Schibsted Grotesk", "Schibsted Grotesk Fallback", sans-serif;
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/big-shoulders-display-latin-800-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Doto";
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/doto-latin-900-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+/* Narrow stand-in while the display face loads, so headings keep their lines.
+   ponytail: eyeballed against Arial Bold; measure if CLS shows up. */
+@font-face {
+  font-family: "Big Shoulders Fallback";
+  font-weight: 800;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 70%;
+  ascent-override: 138%;
+  descent-override: 34%;
+  line-gap-override: 0%;
 }
 
-/* The blister strip: palette from docs/PLAN.md section 6. */
+@theme {
+  --font-sans: "Schibsted Grotesk", "Schibsted Grotesk Fallback", sans-serif;
+  --font-display:
+    "Big Shoulders Display", "Big Shoulders Fallback", "Arial Narrow",
+    sans-serif;
+  --font-stamp: "Doto", "Schibsted Grotesk", sans-serif;
+}
+
+/* The page is the strip. Foil for the ground, one printing ink, white for
+   what the foil holds, sticker yellow for the label a chemist sticks on, and
+   the red a strip keeps for its warning box.
+   contrast.test.ts in @civic/ui reads these; keep them as plain hex. */
 :root {
   color-scheme: light dark;
-  --white: #ffffff;
-  --foil: #d9dde3;
-  --navy: #14213d;
-  --green: #0d6d46; /* plan #0F7B4F: 3.88:1 on foil, darkened to pass 4.5 */
-  --mrp-red: #b13528; /* plan #C0392B: 3.99:1 on foil, darkened to pass 4.5 */
+  --foil: #cfd3da;
+  --strip: #e3e6eb;
+  --paper: #ffffff;
+  --ink: #1a1466;
+  --print: #2a1fc7;
+  --warning-red: #a3111a;
+  --sticker: #ffe600;
+  --on-sticker: #1a1466;
 
-  --bg: var(--white);
-  --fg: var(--navy);
-  --muted: #4a5568;
-  --border: #7a8494;
-  --surface: var(--foil);
-  --accent: var(--green);
-  --on-accent: var(--white);
-  --danger: var(--mrp-red);
-  --focus: var(--green);
-  --radius: 0.75rem;
-  --gloss: rgb(255 255 255 / 0.75);
-  --shade: rgb(20 33 61 / 0.35);
+  --bg: var(--foil);
+  --fg: var(--ink);
+  --muted: #40425e;
+  --border: #5b6074;
+  --surface: var(--paper);
+  --accent: var(--print);
+  --on-accent: #ffffff;
+  --danger: var(--warning-red);
+  --focus: var(--print);
+  --radius: 0.25rem;
+  --knurl: rgb(255 255 255 / 0.3);
+  --gloss: rgb(255 255 255 / 0.8);
+  --shade: rgb(26 20 102 / 0.32);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --white: #0e1525;
-    --foil: #263041;
-    --navy: #e8ecf2;
-    --green: #4cc38a;
-    --mrp-red: #ff8a80;
-    --muted: #a3aec2;
-    --border: #6b778a;
-    --on-accent: #0e1525;
-    --gloss: rgb(255 255 255 / 0.09);
-    --shade: rgb(0 0 0 / 0.6);
+    --foil: #15171d;
+    --strip: #20232c;
+    --paper: #2c303d;
+    --ink: #e8e9ff;
+    --print: #b3b6ff;
+    --warning-red: #ff9a93;
+    --muted: #b1b5d0;
+    --border: #7a819c;
+    --on-accent: #14123f;
+    --knurl: rgb(255 255 255 / 0.035);
+    --gloss: rgb(255 255 255 / 0.1);
+    --shade: rgb(0 0 0 / 0.65);
   }
 }
 
+/* Foil knurl: the fine diamond a sealing roller presses into a strip. */
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(45deg, var(--knurl) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(-45deg, var(--knurl) 0 1px, transparent 1px 8px);
   color: var(--fg);
   font-family: var(--font-sans);
 }
@@ -97,42 +150,65 @@ h3 {
   width: min(100% - 2.5rem, 68rem);
   margin-inline: auto;
 }
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
 .wordmark {
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
   text-decoration: none;
   color: var(--fg);
 }
+/* Stamped on after printing, the way a batch line is. */
+.stamp {
+  font-family: var(--font-stamp);
+  font-weight: 900;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
 .footer {
-  margin-top: 2rem;
-  padding-block: 1.5rem 2rem;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.875rem;
+  margin-top: 2.5rem;
+  padding-block: 0 2.5rem;
   line-height: 1.5;
 }
 .footer p {
-  max-width: 70ch;
+  max-width: 68ch;
 }
-.footer p + p {
-  margin-top: 0.5rem;
+/* A strip boxes its warning in red; so does this page. */
+.footer__warning {
+  padding: 0.875rem 1rem;
+  border: 3px solid var(--danger);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 600;
+}
+.footer__warning + p {
+  margin-top: 1rem;
 }
 
-/* Search */
-.search {
-  margin-top: clamp(2rem, 8vw, 4.5rem);
+/* Home: the question, and the panel a strip leaves blank for stamping. */
+.home {
+  margin-top: clamp(1.5rem, 6vw, 3.5rem);
 }
 .search h1 {
-  max-width: 16ch;
-  font-size: clamp(2.25rem, 7vw, 4rem);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  max-width: 9.5ch;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 15vw, 7rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
 }
 .search__hint {
-  max-width: 48ch;
-  margin-top: 0.875rem;
-  color: var(--muted);
+  max-width: 44ch;
+  margin-top: 1.75rem;
   font-size: 1.0625rem;
   line-height: 1.5;
 }
@@ -145,26 +221,35 @@ h3 {
 }
 .search__row input {
   flex: 1 1 15rem;
-  min-height: 3.5rem;
+  min-width: 0;
+  min-height: 4rem;
   padding: 0 1rem;
-  border: 2px solid var(--border);
+  border: 3px solid var(--fg);
   border-radius: var(--radius);
-  background: var(--bg);
+  background: var(--surface);
   color: var(--fg);
-  font-size: 1.25rem;
+  font-family: var(--font-stamp);
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
 }
 .search__row input::placeholder {
   color: var(--muted);
+  opacity: 1;
 }
 .search__row input[aria-invalid="true"] {
   border-color: var(--danger);
 }
 .search__row .ui-button {
   flex: 1 0 auto;
-  min-height: 3.5rem;
+  min-height: 4rem;
   max-width: 100%;
-  font-size: 1.0625rem;
+  padding-inline: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 @media (min-width: 40rem) {
   .search__row .ui-button {
@@ -176,15 +261,14 @@ h3 {
   max-width: 42rem;
   margin-top: 1.25rem;
   padding: 0.875rem 1rem;
-  border-left: 4px solid var(--fg);
+  border: 3px solid var(--fg);
+  border-radius: var(--radius);
   background: var(--surface);
-  border-radius: 0 var(--radius) var(--radius) 0;
   font-weight: 600;
   line-height: 1.45;
 }
 .summary {
   margin-top: 1.5rem;
-  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 .notice:empty,
@@ -193,89 +277,247 @@ h3 {
   padding: 0;
   border: 0;
 }
+
+/* Three compositions to try, printed the way a strip prints its own. */
 .examples {
-  margin-top: 1.5rem;
-  color: var(--muted);
+  margin-top: 1.75rem;
+}
+.examples ul {
+  display: grid;
+  justify-items: start;
+  margin-top: 0.25rem;
 }
 .examples a {
-  color: var(--fg);
+  display: block;
+  padding-block: 0.25rem;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 8vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.12em;
 }
+
+/* The strip on the counter: decoration, hidden from screen readers. */
+.home--idle {
+  display: grid;
+  gap: 2.5rem;
+  /* The strip runs off the right edge of a phone: widen this box to the
+     screen edges (the page margin is 1.25rem) and clip there. */
+  margin-inline: -1.25rem;
+  padding-inline: 1.25rem;
+  overflow-x: clip;
+}
+.art {
+  position: relative;
+  justify-self: end;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  width: 25rem;
+  margin: 0.5rem -5.5rem 1rem 0;
+  padding: 1.25rem 2rem;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background-color: var(--strip);
+  background-image:
+    repeating-linear-gradient(90deg, var(--shade) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, var(--shade) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(45deg, var(--knurl) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(-45deg, var(--knurl) 0 1px, transparent 1px 6px);
+  background-size:
+    1rem 100%,
+    1rem 100%,
+    auto,
+    auto;
+  background-position:
+    left,
+    right,
+    0 0,
+    0 0;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+  box-shadow:
+    inset 0 1px 0 var(--gloss),
+    0 1.75rem 2.5rem -1.25rem var(--shade);
+  transform: rotate(-5deg);
+}
+.art span {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    linear-gradient(
+      100deg,
+      transparent 49%,
+      rgb(26 20 102 / 0.32) 49% 51%,
+      transparent 51%
+    ),
+    radial-gradient(circle, #f1f2f9 0 56%, transparent 57%),
+    radial-gradient(circle, var(--gloss), transparent 72%);
+  background-size:
+    56% 56%,
+    auto,
+    auto;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 -0.5rem 0.75rem -0.25rem var(--shade),
+    inset 0 0 0 1px var(--gloss),
+    0 0.25rem 0.375rem -0.125rem var(--shade);
+}
+/* One already taken: the pocket is pushed through. */
+.art span:nth-child(4) {
+  background: radial-gradient(circle at 55% 60%, var(--shade), transparent 75%);
+  box-shadow:
+    inset 0 0.375rem 0.625rem var(--shade),
+    inset 0 0 0 1px var(--shade);
+}
+/* The one moment of motion nobody asked for: light crosses the foil once. */
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    var(--gloss) 50%,
+    transparent 62%
+  );
+  transform: translateX(-110%);
+  animation: sheen 1100ms 350ms ease-out both;
+  pointer-events: none;
+}
+@keyframes sheen {
+  to {
+    transform: translateX(110%);
+  }
+}
+@media (min-width: 60rem) {
+  .home--idle {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    overflow-x: visible;
+  }
+  .art {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 1.75rem;
+    width: 21rem;
+    margin: 0 1rem 0 0;
+    padding: 2rem 3rem;
+    transform: rotate(-8deg);
+  }
+}
+
 .results[aria-busy="true"] {
   opacity: 0.6;
 }
 
-/* The strip: foil, printed with the salts, holding blister pockets. */
+/* A strip: brighter foil, crimped at both ends, printed with its salts. */
 .strip {
-  margin-top: 1.25rem;
-  padding: 1rem 1rem 1.125rem;
-  border-radius: 1.25rem;
-  background:
-    linear-gradient(
-      120deg,
-      transparent 20%,
-      color-mix(in srgb, var(--gloss) 45%, transparent) 50%,
-      transparent 80%
-    ),
-    var(--surface);
+  margin-top: 1.5rem;
+  padding: 1rem 1.5rem 1.25rem;
+  border-radius: 0.75rem;
+  background-color: var(--strip);
+  background-image:
+    repeating-linear-gradient(90deg, var(--shade) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, var(--shade) 0 1px, transparent 1px 4px);
+  background-size: 0.75rem 100%;
+  background-position: left, right;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 1px 0 var(--gloss),
+    0 1rem 1.5rem -1.125rem var(--shade);
 }
 .strip__print {
-  font-size: 1rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 6.5vw, 2rem);
+  font-weight: 800;
   letter-spacing: 0.01em;
-  line-height: 1.3;
+  line-height: 1.05;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 .strip__pockets {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  /* Small pockets fill the gap a wide one leaves; the best match stays first. */
+  grid-auto-flow: dense;
   gap: 0.75rem;
   margin-top: 0.75rem;
 }
 .strip__pockets > li {
   display: grid;
+  container-type: inline-size;
+}
+/* A strength too long for one pocket ("250 mg/5 ml") gets a double one, so
+   it is never cut off or broken mid-number. */
+.strip__pockets > li:has(.pocket__strength--long) {
+  grid-column: span 2;
 }
 
+/* A pocket: the clear bubble and what sits in it. */
 .pocket {
   position: relative;
   display: grid;
   align-content: start;
+  justify-items: start;
   gap: 0.125rem;
-  min-height: 7.25rem;
-  padding: 0.875rem 1rem 0.875rem;
+  min-height: 8rem;
+  padding: 0.875rem 0.875rem 1rem;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
-  border-radius: 1.75rem 1.75rem 1.25rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  border-radius: 2rem 2rem 1.5rem 1.5rem;
   background:
-    radial-gradient(120% 80% at 28% 0%, var(--gloss) 0, transparent 55%),
-    color-mix(in srgb, var(--bg) 62%, var(--surface));
+    radial-gradient(120% 70% at 25% 0%, var(--gloss) 0, transparent 60%),
+    var(--surface);
   box-shadow:
-    inset 0 -4px 0 color-mix(in srgb, var(--fg) 8%, transparent),
-    0 8px 14px -10px var(--shade);
+    inset 0 -0.375rem 0 color-mix(in srgb, var(--fg) 9%, transparent),
+    0 0.625rem 0.875rem -0.625rem var(--shade);
   color: var(--fg);
   text-decoration: none;
 }
 .pocket:has(.pocket__match) {
-  border: 2px solid var(--accent);
+  border: 3px solid var(--fg);
 }
+/* The number someone reads off a strip at arm's length. */
 .pocket__strength {
-  font-size: clamp(1.125rem, 4.6vw, 1.375rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  /* Up to 7 characters without a break fit one pocket, 16 a double one. */
+  font-size: clamp(1.5rem, (100cqi - 1.75rem) / 3.5, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
 }
+.pocket__strength--long {
+  font-size: clamp(1.5rem, (100cqi - 1.75rem) / 7.8, 2.75rem);
+}
 .pocket__form {
-  font-size: 0.9375rem;
+  margin-top: 0.125rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 .pocket__pack {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
 }
-.pocket__match {
-  margin-top: 0.375rem;
-  color: var(--accent);
-  font-size: 0.875rem;
+/* The label a chemist's price gun leaves. Here it only ever says this. */
+.pocket__match,
+.price-note {
+  background: var(--sticker);
+  color: var(--on-sticker);
   font-weight: 600;
+  box-shadow: 0 0.125rem 0.25rem -0.0625rem var(--shade);
+}
+.pocket__match {
+  margin-top: 0.5rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 0.1875rem;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  transform: rotate(-2deg);
 }
 /* Foil sheen on hover. */
 .pocket::after {
@@ -302,29 +544,31 @@ h3 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
   column-gap: 1.25rem;
-  margin-top: 2.5rem;
+  margin-top: 3rem;
 }
 .related > h2,
 .related > p {
   grid-column: 1 / -1;
 }
-.related > h2 {
-  font-size: 1.375rem;
-  letter-spacing: -0.01em;
+.related > h2,
+.others > h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
 }
 .related > p {
   max-width: 52ch;
-  margin-top: 0.375rem;
-  color: var(--muted);
+  margin-top: 0.5rem;
 }
 
-/* Medicine page */
+/* Medicine page: one pocket torn off the strip, and what's printed on it. */
 .back {
   margin-top: 1.75rem;
 }
 .medicine {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.75rem;
   margin-top: 1rem;
 }
 @media (min-width: 60rem) {
@@ -334,25 +578,24 @@ h3 {
   }
 }
 .card {
-  padding: clamp(1.5rem, 5vw, 2.5rem);
-  border-radius: 1.5rem;
-  background:
-    linear-gradient(
-      120deg,
-      transparent 15%,
-      color-mix(in srgb, var(--gloss) 50%, transparent) 45%,
-      transparent 75%
-    ),
-    var(--surface);
+  padding: clamp(1.5rem, 5vw, 2.75rem);
+  border-radius: 0.75rem;
+  background: var(--strip);
+  box-shadow:
+    inset 0 1px 0 var(--gloss),
+    0 1.5rem 2rem -1.25rem var(--shade);
   /* The perforation a strip tears along. */
-  outline: 2px dashed color-mix(in srgb, var(--fg) 28%, transparent);
-  outline-offset: -0.75rem;
+  outline: 2px dashed color-mix(in srgb, var(--fg) 45%, transparent);
+  outline-offset: -0.625rem;
 }
 .card__name {
-  font-size: clamp(1.625rem, 5vw, 2.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  font-weight: 800;
+  line-height: 0.95;
   text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 .card__contains {
   margin-top: 1.75rem;
@@ -366,64 +609,80 @@ h3 {
 }
 .print > div {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.5rem;
+  justify-content: space-between;
+  gap: 0 0.5rem;
 }
 .print > div::before {
   content: "";
   order: 1;
   flex: 1 1 1rem;
-  border-bottom: 2px dotted color-mix(in srgb, var(--fg) 40%, transparent);
+  border-bottom: 2px dotted color-mix(in srgb, var(--fg) 45%, transparent);
 }
 .print dd {
   order: 2;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 7vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+/* The blank panel, stamped: form, pack, drug code. */
 .facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
-  gap: 1rem;
+  gap: 0.75rem 1rem;
   margin-top: 1.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 .facts dt {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 .facts dd {
-  font-weight: 600;
+  font-family: var(--font-stamp);
+  font-weight: 900;
+  font-size: 1.375rem;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 .card__note {
   margin-top: 1.25rem;
-  color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 .side {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
   align-content: start;
   line-height: 1.5;
 }
+/* A price sticker with no price on it, and why. */
 .price-note {
   padding: 1rem 1.125rem;
-  border: 2px solid var(--fg);
-  border-radius: var(--radius);
-  font-weight: 600;
+  border-radius: 0.1875rem;
+  font-size: 1.0625rem;
+  transform: rotate(-1.25deg);
 }
 .others {
-  margin-top: 3rem;
-}
-.others > h2 {
-  font-size: 1.5rem;
-  letter-spacing: -0.01em;
+  margin-top: 3.5rem;
 }
 .others > p {
   margin-top: 0.75rem;
-  color: var(--muted);
+}
+
+/* Error pages */
+.oops {
+  margin-top: clamp(1.5rem, 6vw, 3.5rem);
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 11vw, 5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  text-wrap: balance;
 }
 
 /* Signature moment: the chosen pocket pops out of the strip into the page. */
