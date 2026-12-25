@@ -5,5 +5,10 @@
   "compatibility_date": "2026-12-17",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
-  "routes": [{ "pattern": "medprice.nikshith.cv", "custom_domain": true }],
+  // The zone has a catch-all route *.nikshith.cv/* (portfolio); a route for
+  // this host is more specific, so it wins over the catch-all.
+  "routes": [
+    { "pattern": "medprice.nikshith.cv", "custom_domain": true },
+    { "pattern": "medprice.nikshith.cv/*", "zone_name": "nikshith.cv" },
+  ],
 }
