@@ -13,6 +13,7 @@ Every source civic-stack reads, what it holds, and the reuse terms it states. Al
 | 3b | rtionline.gov.in public authority list | RTI Saathi | "Total - 2932" | VERIFIED |
 | 4 | Lok Sabha / sansad.in | MP Tracker | No reuse without permission | VERIFIED (sansad.in portal policy) |
 | 5 | PIB | MedPrice | pib.gov.in HTTP 403; PIB Fact Check copy allows reuse without prior approval | NOT VERIFIED (pib.gov.in) |
+| 5a | PIB Jan Aushadhi annexure PDF | MedPrice | 97 pages, 2,111 rows; checked weekly | VERIFIED |
 | 6 | pmbi.co.in | MedPrice | Reuse only after permission by mail | VERIFIED |
 | 7 | data.gov.in | MedPrice, RTI Saathi | HTTP 403 | NOT VERIFIED |
 | 8 | CIC copyright policy | RTI Saathi | Reuse after permission by mail | VERIFIED |
@@ -90,6 +91,14 @@ Every source civic-stack reads, what it holds, and the reuse terms it states. Al
 - **Related, read:** https://factcheck.pib.gov.in/Documents/CopyrightPolicy.pdf (PIB Fact Check site, PDF created 2024-11-05): "Material featured on this website may be reproduced free of charge and there is no need for any prior approval for using the content. The permission to reproduce this material shall not extend to any third -party material."
 - **Date read:** 2026-12-24
 - **Status:** **NOT VERIFIED** for pib.gov.in (HTTP 403). The quote above is VERIFIED only for factcheck.pib.gov.in; a web search shows the same wording on pib.gov.in, but that page was not read.
+
+## 5a. PIB Jan Aushadhi annexure PDF
+
+- **URL:** https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc202626781701.pdf
+- **Date read:** 2026-12-25 (HTTP 200, 1,670,737 bytes, from static.pib.gov.in; pib.gov.in itself returns 403, row 5)
+- **File:** "The list of 2110 generic medicines under PMBJP till 31.12.2025", 97 pages, SHA-256 `f54a140d9dc82880dcbb7672c18942417e8c9fe904376c742b6319665cdf9a08`, the same as `data/jan-aushadhi.json` meta (2,111 rows).
+- **Weekly check:** `.github/workflows/source-check.yml` downloads this URL (taken from `data/jan-aushadhi.json` meta.source_url) every Monday and compares SHA-256, pages and rows. On a change, or if the file can't be read, it opens or updates an issue labelled `data`.
+- **Status:** **VERIFIED**
 
 ## 6. pmbi.co.in (PMBI / Jan Aushadhi)
 
