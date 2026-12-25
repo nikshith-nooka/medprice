@@ -13,25 +13,28 @@ import type { Route } from "./+types/home";
 
 export function loader({ request }: Route.LoaderArgs) {
   const q = new URL(request.url).searchParams.get("q");
-  return { q, result: search(q), offline: false };
+  return { q, result: search(q), fallback: null };
 }
 
-// With no connection, search the copy of the list in the browser. Also runs
-// on hydration: offline, the service worker serves the saved "/" for any
-// "/?q=…", and that page's data is for another query.
+// With no connection, or when the Worker fails, search the copy of the list in
+// the browser. Also runs on hydration: offline, the service worker serves the
+// saved "/" for any "/?q=…", and that page's data is for another query.
 export async function clientLoader({
   request,
   serverLoader,
 }: Route.ClientLoaderArgs) {
   const q = new URL(request.url).searchParams.get("q");
+  // fetch rejects with a TypeError when there is no network; a Worker error
+  // (non-OK response) comes back as some other error.
+  let fallback: "offline" | "server" = "offline";
   try {
     const data = await serverLoader();
     if (data.q === q) return data;
-  } catch {
-    // Network down or the Worker failed: the browser can still answer.
+  } catch (e) {
+    if (navigator.onLine && !(e instanceof TypeError)) fallback = "server";
   }
   const offline = await import("../lib/offline");
-  return { q, result: offline.search(q), offline: true };
+  return { q, result: offline.search(q), fallback };
 }
 clientLoader.hydrate = true as const;
 
@@ -56,7 +59,7 @@ export function meta({ data }: Route.MetaArgs): Route.MetaDescriptors {
 const EXAMPLES = ["Paracetamol 650 mg", "Metformin 500 mg", "Amlodipine 5 mg"];
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { q, result, offline } = loaderData;
+  const { q, result, fallback } = loaderData;
   const submit = useSubmit();
   const navigate = useNavigate();
   const navigation = useNavigation();
@@ -134,10 +137,12 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       >
         {status}
       </p>
-      {offline && (
+      {fallback && (
         <p className="notice">
-          You’re offline. This search used the copy of the list saved on this
-          phone (list till {LIST.till}).
+          {fallback === "offline"
+            ? "You’re offline. This search used the copy of the list saved on this phone"
+            : "The server didn’t answer, so these results come from the copy on your phone"}{" "}
+          (list till {LIST.till}).
         </p>
       )}
 

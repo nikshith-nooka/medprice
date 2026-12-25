@@ -52,6 +52,36 @@ test("results update as you type, URL kept in sync", async ({ page }) => {
   );
 });
 
+for (const [name, fail, note] of [
+  [
+    "no network",
+    "abort",
+    "You’re offline. This search used the copy of the list saved on this phone",
+  ],
+  [
+    "a server error",
+    "500",
+    "The server didn’t answer, so these results come from the copy on your phone",
+  ],
+] as const) {
+  test(`with ${name}, search uses the phone's copy and says why`, async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle"); // hydrated
+    await page.route("**/*.data*", (route) =>
+      fail === "abort" ? route.abort() : route.fulfill({ status: 500 }),
+    );
+    await page
+      .getByLabel("What’s printed on your strip?")
+      .pressSequentially("amlodipine 5", { delay: 30 });
+    await expect(page.getByText(note)).toContainText("list till 31.12.2025");
+    await expect(
+      page.getByRole("link", { name: /Matches your strip/ }).first(),
+    ).toHaveAttribute("href", "/m/264");
+  });
+}
+
 test("brand names get the plain message", async ({ page }) => {
   await page.goto("/?q=Dolo%20650");
   await expect(page.getByRole("status")).toHaveText(BRAND);
