@@ -10,7 +10,7 @@ Part of [Civic Stack](https://github.com/nikshith-nooka/civic-stack), free tools
 
 |           |                                                                                                                                                                       |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Live site | Not deployed yet (planned: `medprice.nikshith.cv`)                                                                                                                    |
+| Live site | https://medprice.nikshith.cv                                                                                                                    |
 | Data      | 2,111 rows from the PIB annexure "The list of 2110 generic medicines under PMBJP till 31.12.2025" (`data/jan-aushadhi.json`, with source URL, fetch date and SHA-256) |
 | Prices    | **Not shown.** PMBI's site allows reuse only after permission by email; no price is shown until it is granted                                                         |
 
