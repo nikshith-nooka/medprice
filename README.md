@@ -33,7 +33,7 @@ npm ci
 npm run dev -w @civic/medprice          # local dev server
 npm run typecheck && npm run lint && npm test && npm run build
 npm run e2e                             # Playwright + axe on the dev server
-npm run e2e:prod                        # production headers on the built Worker
+npm run e2e:prod                        # production headers and offline use on the built Worker
 cd packages/ingest && pip install -e ".[test]" && pytest   # Python 3.11+
 ```
 

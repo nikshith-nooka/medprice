@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
   isRouteErrorResponse,
   Link,
@@ -14,6 +15,8 @@ import "./app.css";
 // Preload the body font so text paints in it first time.
 export const links = () => [
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+  { rel: "manifest", href: "/manifest.webmanifest" },
+  { rel: "apple-touch-icon", href: "/icons/icon-192.png" },
   {
     rel: "preload",
     href: "/fonts/schibsted-grotesk-latin-400-normal.woff2",
@@ -42,6 +45,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  useEffect(() => {
+    // Offline use (public/sw.js). In development the worker caches nothing.
+    if (import.meta.env.PROD && "serviceWorker" in navigator)
+      navigator.serviceWorker.register("/sw.js").catch(console.error);
+  }, []);
   return <Outlet />;
 }
 

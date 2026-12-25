@@ -6,7 +6,8 @@ const apps = [{ name: "medprice", port: 4175 }];
 
 export default defineConfig({
   testDir: "e2e",
-  testMatch: "prod-headers.spec.ts",
+  // The service worker caches only in a build, so the offline check is here.
+  testMatch: ["prod-headers.spec.ts", "offline.spec.ts"],
   projects: apps.map(({ name, port }) => ({
     name,
     use: { baseURL: `http://localhost:${port}` },
