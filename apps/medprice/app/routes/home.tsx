@@ -6,7 +6,8 @@ import {
   useNavigation,
   useSubmit,
 } from "react-router";
-import { Shell, Strip } from "../blister";
+import { cx } from "@civic/ui";
+import { Shell, Strip, StripArt } from "../blister";
 import { LIST, MAX_QUERY } from "../lib/format";
 import { search } from "../lib/medicines.server";
 import type { Route } from "./+types/home";
@@ -88,79 +89,81 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
   return (
     <Shell>
-      <Form
-        method="get"
-        role="search"
-        className="search"
-        onChange={(e) => {
-          const form = e.currentTarget;
-          const value = new FormData(form).get("q")?.toString().trim();
-          clearTimeout(timer.current);
-          timer.current = window.setTimeout(() => {
-            if (value)
-              submit(form, { replace: true, preventScrollReset: true });
-            else navigate("/", { replace: true, preventScrollReset: true });
-          }, 250);
-        }}
-      >
-        <h1>
-          <label htmlFor="q">What’s printed on your strip?</label>
-        </h1>
-        <p id="q-hint" className="search__hint">
-          Type the composition from the back of the strip, not the brand name.
-          We’ll find the Jan Aushadhi generic with the same salts.
-        </p>
-        <div className="search__row">
-          <input
-            ref={input}
-            id="q"
-            name="q"
-            type="search"
-            defaultValue={q ?? ""}
-            maxLength={MAX_QUERY}
-            autoComplete="off"
-            spellCheck={false}
-            placeholder="Salt and strength"
-            aria-describedby={invalid ? "q-hint q-status" : "q-hint"}
-            aria-invalid={invalid || undefined}
-          />
-          <button type="submit" className="ui-button ui-button--primary">
-            Find generic
-          </button>
+      <div className={cx("home", result.kind === "none" && "home--idle")}>
+        <div>
+          <Form
+            method="get"
+            role="search"
+            className="search"
+            onChange={(e) => {
+              const form = e.currentTarget;
+              const value = new FormData(form).get("q")?.toString().trim();
+              clearTimeout(timer.current);
+              timer.current = window.setTimeout(() => {
+                if (value)
+                  submit(form, { replace: true, preventScrollReset: true });
+                else navigate("/", { replace: true, preventScrollReset: true });
+              }, 250);
+            }}
+          >
+            <h1>
+              <label htmlFor="q">What’s printed on your strip?</label>
+            </h1>
+            <p id="q-hint" className="search__hint">
+              Type the composition from the back of the strip, not the brand
+              name. We’ll find the Jan Aushadhi generic with the same salts.
+            </p>
+            <div className="search__row">
+              <input
+                ref={input}
+                id="q"
+                name="q"
+                type="search"
+                defaultValue={q ?? ""}
+                maxLength={MAX_QUERY}
+                autoComplete="off"
+                spellCheck={false}
+                placeholder="Salt and strength"
+                aria-describedby={invalid ? "q-hint q-status" : "q-hint"}
+                aria-invalid={invalid || undefined}
+              />
+              <button type="submit" className="ui-button ui-button--primary">
+                Find generic
+              </button>
+            </div>
+          </Form>
+
+          <p
+            id="q-status"
+            role="status"
+            className={result.kind === "results" ? "summary" : "notice"}
+          >
+            {status}
+          </p>
+          {fallback && (
+            <p className="notice">
+              {fallback === "offline"
+                ? "You’re offline. This search used the copy of the list saved on this phone"
+                : "The server didn’t answer, so these results come from the copy on your phone"}{" "}
+              (list till {LIST.till}).
+            </p>
+          )}
+
+          {result.kind === "none" && (
+            <div className="examples">
+              <p id="try">Try one of these</p>
+              <ul aria-labelledby="try">
+                {EXAMPLES.map((e) => (
+                  <li key={e}>
+                    <Link to={`/?q=${encodeURIComponent(e)}`}>{e}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
-      </Form>
-
-      <p
-        id="q-status"
-        role="status"
-        className={result.kind === "results" ? "summary" : "notice"}
-      >
-        {status}
-      </p>
-      {fallback && (
-        <p className="notice">
-          {fallback === "offline"
-            ? "You’re offline. This search used the copy of the list saved on this phone"
-            : "The server didn’t answer, so these results come from the copy on your phone"}{" "}
-          (list till {LIST.till}).
-        </p>
-      )}
-
-      {result.kind === "none" && (
-        <p className="examples">
-          Try{" "}
-          {EXAMPLES.map((e, i) => (
-            <span key={e}>
-              <Link to={`/?q=${encodeURIComponent(e)}`}>{e}</Link>
-              {i < EXAMPLES.length - 2
-                ? ", "
-                : i === EXAMPLES.length - 2
-                  ? " or "
-                  : "."}
-            </span>
-          ))}
-        </p>
-      )}
+        {result.kind === "none" && <StripArt />}
+      </div>
 
       {result.kind === "results" && (
         <div
