@@ -45,4 +45,5 @@ jobs:
         with:
           name: lighthouse
           path: .lighthouseci/
+          include-hidden-files: true # .lighthouseci starts with a dot
           retention-days: 14
