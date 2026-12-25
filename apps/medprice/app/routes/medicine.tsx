@@ -25,6 +25,22 @@ export function loader({ params }: Route.LoaderArgs) {
   return m;
 }
 
+// With no connection, read the medicine from the copy of the list in the browser.
+export async function clientLoader({
+  params,
+  serverLoader,
+}: Route.ClientLoaderArgs) {
+  try {
+    return await serverLoader();
+  } catch (e) {
+    if (isRouteErrorResponse(e)) throw e; // a real 404
+    const offline = await import("../lib/offline");
+    const m = offline.medicine(params.drugCode);
+    if (!m) throw data(null, { status: 404 });
+    return m;
+  }
+}
+
 export function meta({ data, params }: Route.MetaArgs): Route.MetaDescriptors {
   if (!data) {
     return [

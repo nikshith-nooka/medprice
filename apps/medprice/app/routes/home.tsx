@@ -7,14 +7,33 @@ import {
   useSubmit,
 } from "react-router";
 import { Shell, Strip } from "../blister";
-import { MAX_QUERY } from "../lib/format";
+import { LIST, MAX_QUERY } from "../lib/format";
 import { search } from "../lib/medicines.server";
 import type { Route } from "./+types/home";
 
 export function loader({ request }: Route.LoaderArgs) {
   const q = new URL(request.url).searchParams.get("q");
-  return { q, result: search(q) };
+  return { q, result: search(q), offline: false };
 }
+
+// With no connection, search the copy of the list in the browser. Also runs
+// on hydration: offline, the service worker serves the saved "/" for any
+// "/?q=…", and that page's data is for another query.
+export async function clientLoader({
+  request,
+  serverLoader,
+}: Route.ClientLoaderArgs) {
+  const q = new URL(request.url).searchParams.get("q");
+  try {
+    const data = await serverLoader();
+    if (data.q === q) return data;
+  } catch {
+    // Network down or the Worker failed: the browser can still answer.
+  }
+  const offline = await import("../lib/offline");
+  return { q, result: offline.search(q), offline: true };
+}
+clientLoader.hydrate = true as const;
 
 const DESCRIPTION =
   "Type the composition printed on your medicine strip to find the Jan Aushadhi generic with the same salts and strength.";
@@ -37,7 +56,7 @@ export function meta({ data }: Route.MetaArgs): Route.MetaDescriptors {
 const EXAMPLES = ["Paracetamol 650 mg", "Metformin 500 mg", "Amlodipine 5 mg"];
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { q, result } = loaderData;
+  const { q, result, offline } = loaderData;
   const submit = useSubmit();
   const navigate = useNavigate();
   const navigation = useNavigation();
@@ -115,6 +134,12 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       >
         {status}
       </p>
+      {offline && (
+        <p className="notice">
+          You’re offline. This search used the copy of the list saved on this
+          phone (list till {LIST.till}).
+        </p>
+      )}
 
       {result.kind === "none" && (
         <p className="examples">
